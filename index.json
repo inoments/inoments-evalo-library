@@ -36,7 +36,7 @@
       "id": "temp_workflow_check",
       "version": "1.0",
       "titles": {
-        "en": "Workflow Health Check"
+        "en": "How Well Does Your Team’s Workflow Hold Up?"
       },
       "descriptions": {
         "en": "A mid-sized assessment with adaptive follow-up questions, to see what a fuller template looks like in the library."
@@ -46,7 +46,7 @@
       ],
       "defaultLanguage": "en",
       "questions": 35,
-      "bytes": 113346,
+      "bytes": 72928,
       "category": "Research",
       "tags": [
         "workflow",
