@@ -1,0 +1,24 @@
+name: Report a template
+description: Tell the maintainers about a template that should not be here
+title: "Report: "
+labels: ["report"]
+body:
+  - type: dropdown
+    id: reason
+    attributes:
+      label: What is wrong
+      options:
+        - It copies a brand or an organization without permission
+        - It contains harmful or offensive content
+        - It is broken
+        - It breaks the license
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Say what the maintainers should look at.
+    validations:
+      required: true

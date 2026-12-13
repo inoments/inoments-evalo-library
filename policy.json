@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "limits": { "maxBytes": 300000, "maxLocales": 8 },
+  "requireLicense": true,
+  "licenses": [
+    { "id": "CC0-1.0", "labels": { "en": "CC0 1.0 (public domain)", "de": "CC0 1.0 (gemeinfrei)" } },
+    { "id": "CC-BY-4.0", "labels": { "en": "CC BY 4.0 (credit the author)", "de": "CC BY 4.0 (Autor nennen)" } },
+    { "id": "CC-BY-SA-4.0", "labels": { "en": "CC BY-SA 4.0 (credit, share alike)", "de": "CC BY-SA 4.0 (Autor nennen, Weitergabe unter gleichen Bedingungen)" } },
+    { "id": "MIT", "labels": { "en": "MIT", "de": "MIT" } }
+  ],
+  "allowCustomCategory": true,
+  "allowCustomLicense": false,
+  "allowLinks": false,
+  "autoPublish": true,
+  "upload": { "github": true, "worker": false, "maxOpenWorkerPrs": 5 }
+}

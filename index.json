@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "templates": [
+    {
+      "path": "people/inoments/temp-team-pulse.json",
+      "owner": "inoments",
+      "id": "temp_team_pulse",
+      "version": "1.0",
+      "titles": {
+        "de": "Team-Puls",
+        "en": "Team Pulse Check"
+      },
+      "descriptions": {
+        "de": "Ein kurzer Blick darauf, wie Ihr Team zusammenarbeitet und wo eine kleine Änderung am meisten bringt.",
+        "en": "A quick look at how your team works together, and where one small change would help most."
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "defaultLanguage": "en",
+      "questions": 7,
+      "bytes": 8346,
+      "category": "People",
+      "tags": [
+        "team",
+        "culture",
+        "temp"
+      ],
+      "author": "Evalo Team",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "research/inoments/temp-workflow-check.json",
+      "owner": "inoments",
+      "id": "temp_workflow_check",
+      "version": "1.0",
+      "titles": {
+        "en": "Workflow Health Check"
+      },
+      "descriptions": {
+        "en": "A mid-sized assessment with adaptive follow-up questions, to see what a fuller template looks like in the library."
+      },
+      "languages": [
+        "en"
+      ],
+      "defaultLanguage": "en",
+      "questions": 35,
+      "bytes": 113346,
+      "category": "Research",
+      "tags": [
+        "workflow",
+        "teamwork",
+        "temp"
+      ],
+      "author": "Sam Rivera",
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+# Checks every pull request that changes a template. Runs the scripts of the main branch, and only reads the pull request's files as data.
+# The check code is downloaded from your site, so it runs in a step that has no token.
+name: Check templates
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scripts and rules from the main branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Files of the pull request (read as data, never run)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+      - name: List what the pull request changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          REPOSITORY: ${{ github.repository }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPOSITORY/pulls/$NUMBER/files" --paginate --jq '.[] | {path: .filename, previous: .previous_filename, status: .status} | tojson' > "$RUNNER_TEMP/changed.jsonl"
+          permission="$(gh api "repos/$REPOSITORY/collaborators/$PR_AUTHOR/permission" --jq .permission 2>/dev/null || echo none)"
+          case "$permission" in admin|maintain|write|triage|read) ;; *) permission=none ;; esac
+          echo "PR_PERMISSION=$permission" >> "$GITHUB_ENV"
+      - name: Check
+        env:
+          EVALO_SITE_URL: ${{ secrets.EVALO_SITE_URL || vars.EVALO_SITE_URL }}
+          EVALO_VALIDATOR_SHA256: ${{ vars.EVALO_VALIDATOR_SHA256 }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          LIBRARY_HEAD: pr
+        run: |
+          # a clean environment: the downloaded code gets no file paths to change the later steps with
+          env -i PATH="$PATH" CHANGED_JSONL_FILE="$RUNNER_TEMP/changed.jsonl" PR_AUTHOR="$PR_AUTHOR" PR_PERMISSION="$PR_PERMISSION" LIBRARY_HEAD="$LIBRARY_HEAD" EVALO_SITE_URL="$EVALO_SITE_URL" EVALO_VALIDATOR_SHA256="$EVALO_VALIDATOR_SHA256" node .github/scripts/check.mjs
+      - name: Tell the author
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -f check-report.md ]; then
+            gh pr comment "$NUMBER" --body-file check-report.md --edit-last || gh pr comment "$NUMBER" --body-file check-report.md
+          fi

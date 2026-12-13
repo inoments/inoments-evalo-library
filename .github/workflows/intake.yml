@@ -1,0 +1,134 @@
+# Turns a submission issue (the "Share a template" form) into a pull request, or publishes it straight away when policy.json says autoPublish.
+# The issue text comes from a stranger: it is passed in environment variables and parsed as data, never put into a command.
+# The check code is downloaded from your site, so it runs in a step that has no token.
+name: Template submissions
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+concurrency:
+  group: intake-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  intake:
+    if: contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Count what this account sent today
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          set -euo pipefail
+          since="$(date -u -d '1 day ago' +%Y-%m-%dT%H:%M:%SZ)"
+          count="$(gh api -X GET search/issues -f q="repo:$REPOSITORY author:$ISSUE_AUTHOR label:submission type:issue created:>=$since" --jq .total_count)"
+          echo "SUBMISSIONS_TODAY=$count" >> "$GITHUB_ENV"
+      - name: Check the submission
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          EVALO_SITE_URL: ${{ secrets.EVALO_SITE_URL || vars.EVALO_SITE_URL }}
+          EVALO_VALIDATOR_SHA256: ${{ vars.EVALO_VALIDATOR_SHA256 }}
+        run: |
+          # a clean environment: the downloaded code gets no file paths to change the later steps with
+          env -i PATH="$PATH" ISSUE_BODY="$ISSUE_BODY" ISSUE_AUTHOR="$ISSUE_AUTHOR" SUBMISSIONS_TODAY="$SUBMISSIONS_TODAY" EVALO_SITE_URL="$EVALO_SITE_URL" EVALO_VALIDATOR_SHA256="$EVALO_VALIDATOR_SHA256" node .github/scripts/intake.mjs
+      - name: Answer, then open a pull request or publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+          REPOSITORY: ${{ github.repository }}
+          EVALO_SITE_URL: ${{ secrets.EVALO_SITE_URL || vars.EVALO_SITE_URL }}
+        run: |
+          set -euo pipefail
+          # the address that runs a template on the site (the normal page, not an embed), for a given branch or tag of this repository
+          run_link() { printf '%s/v1/index.html?template=%s' "${EVALO_SITE_URL%/}" "$(printf '%s' "https://raw.githubusercontent.com/$REPOSITORY/$1/$path" | jq -sRr @uri)"; }
+          # links go in as text (a bare address is long and ugly), with how to copy one
+          copy_note() { printf '\n> To copy a link address: right-click the link (on a phone, press and hold it) and choose "Copy link address".\n'; }
+          say() { gh issue comment "$NUMBER" --body-file comment.md; }
+          if [ "$(jq -r .ok intake-result.json)" != "true" ]; then
+            {
+              echo "The check found problems with this submission:"
+              echo
+              jq -r '.issues[] | "- " + (if .path != "" then "`" + .path + "` " else "" end) + .message' intake-result.json
+              echo
+              echo "Edit the text of this issue and the check runs again."
+            } > comment.md
+            say
+            exit 0
+          fi
+          path="$(jq -r .path intake-result.json)"
+          # only a template file of the author's own folder is ever added, whatever the check wrote
+          valid='^[a-z0-9][a-z0-9-]{0,59}/[A-Za-z0-9_-]{1,39}/[a-z0-9][a-z0-9_-]{0,79}\.json$'
+          author="$(printf '%s' "$ISSUE_AUTHOR" | tr 'A-Z' 'a-z')"
+          ok_path() { [[ "$1" =~ $valid ]] && [ "$(cut -d/ -f2 <<<"$1" | tr 'A-Z' 'a-z')" = "$author" ]; }
+          ok_path "$path" || { echo "::error::The check returned an unexpected path."; exit 1; }
+          jq -r '.moved[]' intake-result.json | while read -r old; do ok_path "$old" || { echo "::error::The check returned an unexpected path."; exit 1; }; done
+          branch="submission/$NUMBER"
+          if [ "$(jq -r .autoPublish intake-result.json)" != "true" ]; then
+            existing="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')"
+            if [ -n "$existing" ]; then
+              touched="$(gh pr view "$existing" --json reviews,comments --jq '(.reviews | length) + ([.comments[] | select(.author.login | startswith("github-actions") | not)] | length)')"
+              if [ "$touched" != "0" ]; then
+                echo "A maintainer has already looked at the pull request for this submission, so it is not changed any more. Open a new issue for your changes." > comment.md
+                say
+                exit 0
+              fi
+            fi
+          fi
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- "$path"
+          jq -r '.moved[]' intake-result.json | while read -r old; do git add -A -- "$old"; done
+          if git diff --cached --quiet; then
+            echo "Nothing changed: this template is already in the library as it is." > comment.md
+            say
+            exit 0
+          fi
+          if [ "$(jq -r .autoPublish intake-result.json)" = "true" ]; then
+            git commit -m "Add $path (issue #$NUMBER)"
+            git push origin "HEAD:$BRANCH"
+            gh workflow run index.yml --ref "$BRANCH" # a push with the built-in token does not start the index workflow by itself
+            {
+              echo "### :white_check_mark: Published"
+              echo
+              echo "The check passed and the template is in the library as \`$path\`. It shows in the library list once the index is updated, which takes about a minute."
+              echo
+              echo "[Run the template and share it]($(run_link "$BRANCH"))"
+              copy_note
+            } > comment.md
+            say
+            gh issue close "$NUMBER"
+            exit 0
+          fi
+          git checkout -b "$branch"
+          git commit -m "Add $path (issue #$NUMBER)"
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')" ]; then
+            if ! gh pr create --head "$branch" --base "$BRANCH" --title "$ISSUE_TITLE" --body "Closes #$NUMBER. The check passed, a maintainer reviews it next." --label submission; then
+              echo "The check passed, but the pull request could not be opened. The template is on the branch \`$branch\`. A maintainer can open the pull request by hand, or allow GitHub Actions to create pull requests (Settings > Actions > General) and edit this issue to run the check again." > comment.md
+              say
+              exit 1
+            fi
+          fi
+          {
+            echo "### :white_check_mark: The check passed"
+            echo
+            echo "A maintainer reviews the template next, and it shows in the library once it is merged."
+            echo
+            echo "- [Try it now (preview)]($(run_link "refs/heads/$branch"))"
+            echo "- [Share link (works once it is merged)]($(run_link "$BRANCH"))"
+            copy_note
+          } > comment.md
+          say

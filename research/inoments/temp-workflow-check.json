@@ -1,0 +1,3254 @@
+{
+  "definition": {
+    "schema": 1,
+    "id": "temp_workflow_check",
+    "version": "1.0",
+    "locales": {
+      "default": "en",
+      "supported": [
+        "en"
+      ]
+    },
+    "flow": {
+      "context": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "core": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14"
+      ]
+    },
+    "derivedContext": [
+      {
+        "key": "hasPlannedChange",
+        "whenTag": "change_event"
+      }
+    ],
+    "taxonomy": {
+      "dimensions": [
+        {
+          "id": "PLAN",
+          "signalIds": [
+            "PLAN1",
+            "PLAN2",
+            "PLAN3"
+          ]
+        },
+        {
+          "id": "ROLE",
+          "signalIds": [
+            "ROLE1",
+            "ROLE2",
+            "ROLE3"
+          ]
+        },
+        {
+          "id": "HAND",
+          "signalIds": [
+            "HAND1",
+            "HAND2",
+            "HAND3"
+          ]
+        },
+        {
+          "id": "CADN",
+          "signalIds": [
+            "CADN1",
+            "CADN2",
+            "CADN3"
+          ]
+        },
+        {
+          "id": "DOCS",
+          "signalIds": [
+            "DOCS1",
+            "DOCS2",
+            "DOCS3"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "PLAN1"
+        },
+        {
+          "id": "PLAN2"
+        },
+        {
+          "id": "PLAN3"
+        },
+        {
+          "id": "ROLE1"
+        },
+        {
+          "id": "ROLE2"
+        },
+        {
+          "id": "ROLE3"
+        },
+        {
+          "id": "HAND1"
+        },
+        {
+          "id": "HAND2"
+        },
+        {
+          "id": "HAND3"
+        },
+        {
+          "id": "CADN1"
+        },
+        {
+          "id": "CADN2"
+        },
+        {
+          "id": "CADN3"
+        },
+        {
+          "id": "DOCS1"
+        },
+        {
+          "id": "DOCS2"
+        },
+        {
+          "id": "DOCS3"
+        },
+        {
+          "id": "EXPT1"
+        },
+        {
+          "id": "EXPT2"
+        },
+        {
+          "id": "EXPT3"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "C01",
+        "phase": "context",
+        "type": "single_choice",
+        "contextKey": "teamSize",
+        "options": [
+          {
+            "id": "2_5",
+            "tags": [
+              "size_2_5"
+            ]
+          },
+          {
+            "id": "6_10",
+            "tags": [
+              "size_6_10"
+            ]
+          },
+          {
+            "id": "11_20",
+            "tags": [
+              "size_11_20"
+            ]
+          },
+          {
+            "id": "21_40",
+            "tags": [
+              "size_21_40"
+            ]
+          },
+          {
+            "id": "41_80",
+            "tags": [
+              "size_41_80"
+            ]
+          },
+          {
+            "id": "81_160",
+            "tags": [
+              "size_81_160"
+            ]
+          },
+          {
+            "id": "161_plus",
+            "tags": [
+              "size_161_plus"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "phase": "context",
+        "type": "select_search",
+        "contextKey": "department",
+        "optionSource": "departments"
+      },
+      {
+        "id": "C03",
+        "phase": "context",
+        "type": "single_choice",
+        "contextKey": "stage",
+        "options": [
+          {
+            "id": "steady_state"
+          },
+          {
+            "id": "gradual_growth"
+          },
+          {
+            "id": "fast_growth",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "reorganising",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "new_mandate",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "wind_down"
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "phase": "context",
+        "type": "multi_select",
+        "contextKey": "plannedChanges",
+        "maxSelections": 3,
+        "options": [
+          {
+            "id": "more_people",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "new_site",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "new_service",
+            "tags": [
+              "change_event",
+              "experiment_relevant"
+            ]
+          },
+          {
+            "id": "merger",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "new_budget",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "lead_change",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "restructure",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "cost_cuts",
+            "tags": [
+              "change_event"
+            ]
+          },
+          {
+            "id": "none"
+          }
+        ]
+      },
+      {
+        "id": "C05",
+        "phase": "context",
+        "type": "multi_select",
+        "contextKey": "selfReportedChallenges",
+        "maxSelections": 3,
+        "options": [
+          {
+            "id": "shifting_plans",
+            "tags": [
+              "challenge_planning"
+            ]
+          },
+          {
+            "id": "unclear_owners",
+            "tags": [
+              "challenge_roles"
+            ]
+          },
+          {
+            "id": "slow_decisions",
+            "tags": [
+              "challenge_roles"
+            ]
+          },
+          {
+            "id": "lost_handoffs",
+            "tags": [
+              "challenge_handoffs"
+            ]
+          },
+          {
+            "id": "meeting_fatigue",
+            "tags": [
+              "challenge_cadence"
+            ]
+          },
+          {
+            "id": "single_experts",
+            "tags": [
+              "challenge_docs"
+            ]
+          },
+          {
+            "id": "outdated_pages",
+            "tags": [
+              "challenge_docs"
+            ]
+          },
+          {
+            "id": "few_experiments",
+            "tags": [
+              "challenge_experiments"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Q01",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "ROLE1",
+            "weight": 1
+          },
+          {
+            "signalId": "ROLE2",
+            "weight": 1
+          },
+          {
+            "signalId": "ROLE3",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q02",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "HAND2",
+            "weight": 1
+          },
+          {
+            "signalId": "HAND3",
+            "weight": 1
+          },
+          {
+            "signalId": "ROLE1",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "Q03",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "PLAN1",
+            "weight": 1
+          },
+          {
+            "signalId": "PLAN2",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q04",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "PLAN2",
+            "weight": 1
+          },
+          {
+            "signalId": "PLAN3",
+            "weight": 1
+          },
+          {
+            "signalId": "ROLE2",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "Q05",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "CADN1",
+            "weight": 1
+          },
+          {
+            "signalId": "CADN3",
+            "weight": 1
+          },
+          {
+            "signalId": "HAND3",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "Q06",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "DOCS1",
+            "weight": 1
+          },
+          {
+            "signalId": "CADN2",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q07",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "ROLE3",
+            "weight": 1
+          },
+          {
+            "signalId": "HAND2",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q08",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "DOCS2",
+            "weight": 1
+          },
+          {
+            "signalId": "DOCS3",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q09",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "HAND1",
+            "weight": 1
+          },
+          {
+            "signalId": "HAND3",
+            "weight": 1
+          },
+          {
+            "signalId": "ROLE2",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "Q10",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "CADN2",
+            "weight": 1
+          },
+          {
+            "signalId": "ROLE2",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "Q11",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "PLAN3",
+            "weight": 1
+          },
+          {
+            "signalId": "DOCS1",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "Q12",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "DOCS3",
+            "weight": 1
+          },
+          {
+            "signalId": "CADN1",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q13",
+        "phase": "core",
+        "type": "single_choice",
+        "tags": [
+          "change_stress_test"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "id": "Q14",
+        "phase": "core",
+        "type": "free_text",
+        "optional": true,
+        "tags": [
+          "ai_context_only"
+        ],
+        "maxLength": 500
+      },
+      {
+        "id": "P01",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "PLAN1",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "P02",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "PLAN2",
+            "weight": 1
+          },
+          {
+            "signalId": "PLAN3",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "P03",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "PLAN3",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "R01",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "ROLE1",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "R02",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "ROLE2",
+            "weight": 1
+          },
+          {
+            "signalId": "ROLE3",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "R03",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "ROLE3",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "H01",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "HAND1",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "H02",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "HAND2",
+            "weight": 1
+          },
+          {
+            "signalId": "HAND3",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "H03",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "HAND3",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "DOCS1",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "D02",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "DOCS2",
+            "weight": 1
+          },
+          {
+            "signalId": "DOCS3",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "D03",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "DOCS3",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "I01",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "EXPT1",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "I02",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "EXPT2",
+            "weight": 1
+          },
+          {
+            "signalId": "EXPT3",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "I03",
+        "phase": "adaptive",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "EXPT3",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "CL01",
+        "phase": "clarifier",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 75
+          },
+          {
+            "id": "c",
+            "value": 40
+          },
+          {
+            "id": "d",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "PLAN1",
+            "weight": 1
+          },
+          {
+            "signalId": "PLAN2",
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "lookups": {
+      "departments": [
+        {
+          "id": "operations"
+        },
+        {
+          "id": "customer_support"
+        },
+        {
+          "id": "finance_admin"
+        },
+        {
+          "id": "people_culture"
+        },
+        {
+          "id": "engineering"
+        },
+        {
+          "id": "product_design"
+        },
+        {
+          "id": "sales_marketing"
+        },
+        {
+          "id": "logistics"
+        },
+        {
+          "id": "facilities"
+        },
+        {
+          "id": "research"
+        },
+        {
+          "id": "legal_compliance"
+        },
+        {
+          "id": "education_training"
+        },
+        {
+          "id": "other"
+        }
+      ]
+    },
+    "scoring": {
+      "overall": {
+        "dimensionIds": [
+          "PLAN",
+          "ROLE",
+          "HAND",
+          "CADN",
+          "DOCS"
+        ]
+      },
+      "confidence": {
+        "answerCounts": {
+          "1": 0.35,
+          "2": 0.65,
+          "3": 0.85,
+          "4_plus": 1
+        },
+        "strongContradictionPenalty": 0.25,
+        "strongConclusionMinimum": 0.65
+      },
+      "bands": [
+        {
+          "id": "band_1",
+          "min": 85
+        },
+        {
+          "id": "band_2",
+          "min": 68
+        },
+        {
+          "id": "band_3",
+          "min": 52
+        },
+        {
+          "id": "band_4",
+          "min": 33
+        },
+        {
+          "id": "band_5",
+          "min": 0
+        }
+      ]
+    },
+    "branching": {
+      "settings": {
+        "normalMaxBranches": 2,
+        "supplementaryMaxBranches": 1,
+        "totalMaxBranches": 3,
+        "maxAdaptiveQuestions": 12,
+        "minimumNeed": 35,
+        "weights": {
+          "dimensionWeakness": 0.6,
+          "selfReportedRelevance": 0.25,
+          "contradictionRelevance": 0.15
+        }
+      },
+      "branches": [
+        {
+          "id": "PLANNING",
+          "kind": "normal",
+          "questionIds": [
+            "P01",
+            "P02",
+            "P03"
+          ],
+          "dimensionIds": [
+            "PLAN"
+          ],
+          "challengeTags": [
+            "challenge_planning"
+          ]
+        },
+        {
+          "id": "ROLES",
+          "kind": "normal",
+          "questionIds": [
+            "R01",
+            "R02",
+            "R03"
+          ],
+          "dimensionIds": [
+            "ROLE"
+          ],
+          "challengeTags": [
+            "challenge_roles"
+          ]
+        },
+        {
+          "id": "HANDOFFS",
+          "kind": "normal",
+          "questionIds": [
+            "H01",
+            "H02",
+            "H03"
+          ],
+          "dimensionIds": [
+            "HAND"
+          ],
+          "challengeTags": [
+            "challenge_handoffs"
+          ]
+        },
+        {
+          "id": "DOCUMENTATION",
+          "kind": "normal",
+          "questionIds": [
+            "D01",
+            "D02",
+            "D03"
+          ],
+          "dimensionIds": [
+            "DOCS"
+          ],
+          "challengeTags": [
+            "challenge_docs"
+          ]
+        },
+        {
+          "id": "EXPERIMENTS",
+          "kind": "supplementary",
+          "questionIds": [
+            "I01",
+            "I02",
+            "I03"
+          ],
+          "eligibilityTags": [
+            "experiment_relevant",
+            "challenge_experiments"
+          ],
+          "priorityTags": [
+            "challenge_experiments"
+          ]
+        }
+      ]
+    },
+    "modules": {
+      "contradictions": [
+        {
+          "id": "steady_plan_vs_churn",
+          "condition": {
+            "all": [
+              {
+                "ref": "answer.Q03",
+                "op": "in",
+                "value": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "ref": "signal.PLAN1",
+                    "op": "<",
+                    "value": 50
+                  },
+                  {
+                    "ref": "signal.PLAN2",
+                    "op": "<",
+                    "value": 50
+                  }
+                ]
+              }
+            ]
+          },
+          "clarifierQuestionId": "CL01",
+          "validationTopic": false,
+          "confidencePenaltySignals": [
+            "PLAN1",
+            "PLAN2"
+          ]
+        },
+        {
+          "id": "named_roles_vs_escalation",
+          "condition": {
+            "all": [
+              {
+                "ref": "signal.ROLE1",
+                "op": ">=",
+                "value": 70
+              },
+              {
+                "ref": "signal.HAND3",
+                "op": "<",
+                "value": 50
+              }
+            ]
+          },
+          "validationTopic": true,
+          "confidencePenaltySignals": [
+            "ROLE1",
+            "HAND3"
+          ]
+        },
+        {
+          "id": "rhythm_vs_single_expert",
+          "condition": {
+            "all": [
+              {
+                "ref": "signal.CADN1",
+                "op": ">=",
+                "value": 70
+              },
+              {
+                "ref": "signal.DOCS2",
+                "op": "<",
+                "value": 50
+              }
+            ]
+          },
+          "validationTopic": true,
+          "confidencePenaltySignals": [
+            "CADN1",
+            "DOCS2"
+          ]
+        }
+      ],
+      "constraints": {
+        "maxDisplayed": 3,
+        "hideBelow": 42,
+        "severityBands": [
+          {
+            "id": "sev_1",
+            "min": 78
+          },
+          {
+            "id": "sev_2",
+            "min": 62
+          },
+          {
+            "id": "sev_3",
+            "min": 42
+          }
+        ],
+        "adjustments": [
+          {
+            "id": "self_reported",
+            "kind": "selfReportTag",
+            "delta": 8
+          },
+          {
+            "id": "change_urgency",
+            "kind": "contextAmplifier",
+            "contextKey": "plannedChanges",
+            "delta": 12
+          },
+          {
+            "id": "low_confidence",
+            "kind": "lowConfidence",
+            "delta": -14
+          }
+        ],
+        "items": [
+          {
+            "id": "unstable_plans",
+            "condition": {
+              "all": [
+                {
+                  "ref": "signal.PLAN1",
+                  "op": "<",
+                  "value": 55
+                },
+                {
+                  "any": [
+                    {
+                      "ref": "signal.PLAN2",
+                      "op": "<",
+                      "value": 60
+                    },
+                    {
+                      "ref": "signal.CADN2",
+                      "op": "<",
+                      "value": 60
+                    }
+                  ]
+                }
+              ]
+            },
+            "severitySignals": [
+              {
+                "id": "PLAN1",
+                "weight": 1
+              },
+              {
+                "id": "PLAN2",
+                "weight": 0.5
+              },
+              {
+                "id": "CADN2",
+                "weight": 0.5
+              }
+            ],
+            "selfReportTags": [
+              "challenge_planning"
+            ],
+            "amplifierOptionIds": [
+              "new_service",
+              "more_people",
+              "restructure",
+              "merger"
+            ]
+          },
+          {
+            "id": "blurred_roles",
+            "condition": {
+              "all": [
+                {
+                  "ref": "signal.ROLE1",
+                  "op": "<",
+                  "value": 55
+                },
+                {
+                  "ref": "signal.ROLE2",
+                  "op": "<",
+                  "value": 60
+                }
+              ]
+            },
+            "severitySignals": [
+              {
+                "id": "ROLE1",
+                "weight": 1
+              },
+              {
+                "id": "ROLE2",
+                "weight": 1
+              }
+            ],
+            "selfReportTags": [
+              "challenge_roles"
+            ],
+            "amplifierOptionIds": [
+              "more_people",
+              "restructure",
+              "lead_change"
+            ]
+          },
+          {
+            "id": "stalled_decisions",
+            "condition": {
+              "all": [
+                {
+                  "ref": "signal.ROLE2",
+                  "op": "<",
+                  "value": 55
+                },
+                {
+                  "ref": "signal.ROLE3",
+                  "op": "<",
+                  "value": 60
+                }
+              ]
+            },
+            "severitySignals": [
+              {
+                "id": "ROLE2",
+                "weight": 1
+              },
+              {
+                "id": "ROLE3",
+                "weight": 1
+              }
+            ],
+            "selfReportTags": [
+              "challenge_roles"
+            ],
+            "amplifierOptionIds": [
+              "more_people",
+              "new_site",
+              "restructure",
+              "merger"
+            ]
+          },
+          {
+            "id": "lossy_handoffs",
+            "condition": {
+              "all": [
+                {
+                  "ref": "signal.HAND1",
+                  "op": "<",
+                  "value": 55
+                },
+                {
+                  "any": [
+                    {
+                      "ref": "signal.HAND2",
+                      "op": "<",
+                      "value": 60
+                    },
+                    {
+                      "ref": "signal.HAND3",
+                      "op": "<",
+                      "value": 60
+                    }
+                  ]
+                }
+              ]
+            },
+            "severitySignals": [
+              {
+                "id": "HAND1",
+                "weight": 1
+              },
+              {
+                "id": "HAND2",
+                "weight": 0.5
+              },
+              {
+                "id": "HAND3",
+                "weight": 0.5
+              }
+            ],
+            "selfReportTags": [
+              "challenge_handoffs"
+            ],
+            "amplifierOptionIds": [
+              "new_site",
+              "merger",
+              "restructure"
+            ]
+          },
+          {
+            "id": "review_queue",
+            "condition": {
+              "all": [
+                {
+                  "ref": "signal.HAND3",
+                  "op": "<",
+                  "value": 55
+                },
+                {
+                  "ref": "signal.CADN2",
+                  "op": "<",
+                  "value": 60
+                }
+              ]
+            },
+            "severitySignals": [
+              {
+                "id": "HAND3",
+                "weight": 1
+              },
+              {
+                "id": "CADN2",
+                "weight": 1
+              }
+            ],
+            "selfReportTags": [
+              "challenge_handoffs",
+              "challenge_cadence"
+            ],
+            "amplifierOptionIds": [
+              "more_people",
+              "new_site",
+              "restructure"
+            ]
+          },
+          {
+            "id": "drifting_cadence",
+            "condition": {
+              "all": [
+                {
+                  "ref": "signal.CADN1",
+                  "op": "<",
+                  "value": 55
+                },
+                {
+                  "any": [
+                    {
+                      "ref": "signal.CADN2",
+                      "op": "<",
+                      "value": 60
+                    },
+                    {
+                      "ref": "signal.CADN3",
+                      "op": "<",
+                      "value": 60
+                    }
+                  ]
+                }
+              ]
+            },
+            "severitySignals": [
+              {
+                "id": "CADN1",
+                "weight": 1
+              },
+              {
+                "id": "CADN2",
+                "weight": 0.5
+              },
+              {
+                "id": "CADN3",
+                "weight": 0.5
+              }
+            ],
+            "selfReportTags": [
+              "challenge_cadence"
+            ],
+            "amplifierOptionIds": [
+              "new_site",
+              "lead_change",
+              "restructure"
+            ]
+          },
+          {
+            "id": "single_expert_risk",
+            "condition": {
+              "all": [
+                {
+                  "ref": "signal.DOCS2",
+                  "op": "<",
+                  "value": 55
+                },
+                {
+                  "any": [
+                    {
+                      "ref": "signal.CADN3",
+                      "op": "<",
+                      "value": 60
+                    },
+                    {
+                      "ref": "signal.DOCS1",
+                      "op": "<",
+                      "value": 60
+                    }
+                  ]
+                }
+              ]
+            },
+            "severitySignals": [
+              {
+                "id": "DOCS2",
+                "weight": 1
+              },
+              {
+                "id": "CADN3",
+                "weight": 0.5
+              },
+              {
+                "id": "DOCS1",
+                "weight": 0.5
+              }
+            ],
+            "selfReportTags": [
+              "challenge_docs"
+            ],
+            "amplifierOptionIds": [
+              "lead_change",
+              "cost_cuts",
+              "more_people"
+            ]
+          },
+          {
+            "id": "stale_documentation",
+            "condition": {
+              "all": [
+                {
+                  "ref": "signal.DOCS1",
+                  "op": "<",
+                  "value": 55
+                },
+                {
+                  "ref": "signal.DOCS3",
+                  "op": "<",
+                  "value": 60
+                }
+              ]
+            },
+            "severitySignals": [
+              {
+                "id": "DOCS1",
+                "weight": 1
+              },
+              {
+                "id": "DOCS3",
+                "weight": 1
+              }
+            ],
+            "selfReportTags": [
+              "challenge_docs"
+            ],
+            "amplifierOptionIds": [
+              "more_people",
+              "new_service"
+            ]
+          },
+          {
+            "id": "idle_experiments",
+            "condition": {
+              "all": [
+                {
+                  "ref": "signal.EXPT1",
+                  "op": "<",
+                  "value": 55
+                },
+                {
+                  "ref": "signal.CADN3",
+                  "op": "<",
+                  "value": 60
+                }
+              ]
+            },
+            "severitySignals": [
+              {
+                "id": "EXPT1",
+                "weight": 1
+              },
+              {
+                "id": "CADN3",
+                "weight": 0.5
+              }
+            ],
+            "selfReportTags": [
+              "challenge_experiments",
+              "challenge_planning"
+            ],
+            "amplifierOptionIds": [
+              "new_service",
+              "new_budget"
+            ]
+          }
+        ],
+        "interactions": [
+          {
+            "id": "ir_1",
+            "constraintIds": [
+              "blurred_roles",
+              "stalled_decisions"
+            ]
+          },
+          {
+            "id": "ir_2",
+            "constraintIds": [
+              "lossy_handoffs",
+              "review_queue"
+            ]
+          },
+          {
+            "id": "ir_3",
+            "constraintIds": [
+              "drifting_cadence",
+              "review_queue"
+            ]
+          },
+          {
+            "id": "ir_4",
+            "constraintIds": [
+              "single_expert_risk",
+              "stale_documentation"
+            ]
+          }
+        ]
+      },
+      "strengths": {
+        "minimumScore": 72,
+        "minimumConfidence": 0.65,
+        "maxDisplayed": 4
+      },
+      "patterns": [
+        {
+          "id": "plan_strained",
+          "priority": 100,
+          "condition": {
+            "ref": "constraint.unstable_plans.severity",
+            "op": ">=",
+            "value": 62
+          }
+        },
+        {
+          "id": "role_blurred",
+          "priority": 90,
+          "condition": {
+            "any": [
+              {
+                "ref": "constraint.blurred_roles.severity",
+                "op": ">=",
+                "value": 62
+              },
+              {
+                "ref": "constraint.stalled_decisions.severity",
+                "op": ">=",
+                "value": 62
+              }
+            ]
+          }
+        },
+        {
+          "id": "handoff_heavy",
+          "priority": 80,
+          "condition": {
+            "any": [
+              {
+                "ref": "constraint.lossy_handoffs.severity",
+                "op": ">=",
+                "value": 62
+              },
+              {
+                "ref": "constraint.review_queue.severity",
+                "op": ">=",
+                "value": 62
+              }
+            ]
+          }
+        },
+        {
+          "id": "cadence_fragile",
+          "priority": 70,
+          "condition": {
+            "any": [
+              {
+                "ref": "constraint.drifting_cadence.severity",
+                "op": ">=",
+                "value": 62
+              },
+              {
+                "ref": "constraint.single_expert_risk.severity",
+                "op": ">=",
+                "value": 62
+              }
+            ]
+          }
+        },
+        {
+          "id": "steady_operations",
+          "priority": 0,
+          "default": true
+        }
+      ],
+      "mappings": {
+        "targets": [
+          {
+            "id": "CADENCE",
+            "status": "active",
+            "urlKey": "CADENCE",
+            "relevanceWeight": 1.1,
+            "constraintIds": [
+              "unstable_plans",
+              "blurred_roles",
+              "stalled_decisions",
+              "lossy_handoffs",
+              "review_queue",
+              "drifting_cadence",
+              "single_expert_risk",
+              "stale_documentation"
+            ],
+            "signalIds": []
+          },
+          {
+            "id": "TRIAL",
+            "status": "provisional",
+            "urlKey": "TRIAL",
+            "requiresBranch": "EXPERIMENTS",
+            "relevanceWeight": 1,
+            "constraintIds": [],
+            "signalIds": [
+              "EXPT1",
+              "EXPT2",
+              "EXPT3"
+            ]
+          }
+        ],
+        "settings": {
+          "primaryMinimum": 55,
+          "maxSupporting": 2,
+          "topEvidenceCount": 2,
+          "minimumEvidenceConfidence": 0.65,
+          "minimumSignalConfidence": 0.35,
+          "preferredPrimaryId": "CADENCE",
+          "overrideMargin": 10
+        }
+      },
+      "actions": {
+        "items": [
+          {
+            "id": "stabilize_scope",
+            "constraintIds": [
+              "unstable_plans"
+            ]
+          },
+          {
+            "id": "write_role_charters",
+            "constraintIds": [
+              "blurred_roles",
+              "stalled_decisions"
+            ]
+          },
+          {
+            "id": "decision_log",
+            "constraintIds": [
+              "stalled_decisions"
+            ]
+          },
+          {
+            "id": "handoff_checklist",
+            "constraintIds": [
+              "lossy_handoffs",
+              "review_queue"
+            ]
+          },
+          {
+            "id": "fixed_rhythm",
+            "constraintIds": [
+              "drifting_cadence"
+            ]
+          },
+          {
+            "id": "pair_rotation",
+            "constraintIds": [
+              "single_expert_risk",
+              "stale_documentation"
+            ]
+          },
+          {
+            "id": "refresh_pages",
+            "constraintIds": [
+              "stale_documentation"
+            ]
+          },
+          {
+            "id": "foundation_walkthrough",
+            "constraintIds": []
+          },
+          {
+            "id": "foundation_metrics",
+            "constraintIds": []
+          }
+        ],
+        "foundationIds": [
+          "foundation_walkthrough",
+          "foundation_metrics"
+        ],
+        "maxSelected": 3,
+        "foundationPriorities": [
+          {
+            "id": "fp_1",
+            "actionIds": [
+              "foundation_walkthrough"
+            ]
+          },
+          {
+            "id": "fp_2",
+            "actionIds": [
+              "foundation_metrics"
+            ]
+          }
+        ]
+      },
+      "lead": {
+        "fields": [
+          {
+            "id": "firstName",
+            "type": "name",
+            "required": true
+          },
+          {
+            "id": "lastName",
+            "type": "name",
+            "required": true
+          },
+          {
+            "id": "company",
+            "type": "company",
+            "required": true
+          },
+          {
+            "id": "workEmail",
+            "type": "email",
+            "required": true
+          },
+          {
+            "id": "role",
+            "type": "role",
+            "required": true
+          },
+          {
+            "id": "phone",
+            "type": "phone",
+            "required": false
+          },
+          {
+            "id": "website",
+            "type": "website",
+            "required": false
+          },
+          {
+            "id": "marketingOptIn",
+            "type": "consent",
+            "required": false
+          }
+        ],
+        "normalizers": [
+          {
+            "field": "role",
+            "rules": [
+              {
+                "tokens": [
+                  "owner"
+                ],
+                "set": {
+                  "roleNormalized": "owner",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "proprietor"
+                ],
+                "set": {
+                  "roleNormalized": "owner",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "principal"
+                ],
+                "set": {
+                  "roleNormalized": "owner",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "chief executive"
+                ],
+                "set": {
+                  "roleNormalized": "head_of_unit",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "ceo"
+                ],
+                "set": {
+                  "roleNormalized": "head_of_unit",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "managing director"
+                ],
+                "set": {
+                  "roleNormalized": "head_of_unit",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "geschäftsführer"
+                ],
+                "set": {
+                  "roleNormalized": "head_of_unit",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "geschaeftsfuehrer"
+                ],
+                "set": {
+                  "roleNormalized": "head_of_unit",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "chief "
+                ],
+                "set": {
+                  "roleNormalized": "other_executive",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "cfo"
+                ],
+                "set": {
+                  "roleNormalized": "other_executive",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "cto"
+                ],
+                "set": {
+                  "roleNormalized": "other_executive",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "coo"
+                ],
+                "set": {
+                  "roleNormalized": "other_executive",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "cio"
+                ],
+                "set": {
+                  "roleNormalized": "other_executive",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "cmo"
+                ],
+                "set": {
+                  "roleNormalized": "other_executive",
+                  "roleLevel": "executive"
+                }
+              },
+              {
+                "tokens": [
+                  "vp "
+                ],
+                "set": {
+                  "roleNormalized": "senior_leader",
+                  "roleLevel": "senior"
+                }
+              },
+              {
+                "tokens": [
+                  "vice president"
+                ],
+                "set": {
+                  "roleNormalized": "senior_leader",
+                  "roleLevel": "senior"
+                }
+              },
+              {
+                "tokens": [
+                  "director"
+                ],
+                "set": {
+                  "roleNormalized": "senior_leader",
+                  "roleLevel": "senior"
+                }
+              },
+              {
+                "tokens": [
+                  "head of"
+                ],
+                "set": {
+                  "roleNormalized": "senior_leader",
+                  "roleLevel": "senior"
+                }
+              },
+              {
+                "tokens": [
+                  "general manager"
+                ],
+                "set": {
+                  "roleNormalized": "senior_leader",
+                  "roleLevel": "senior"
+                }
+              },
+              {
+                "tokens": [
+                  "team lead"
+                ],
+                "set": {
+                  "roleNormalized": "team_manager",
+                  "roleLevel": "manager"
+                }
+              },
+              {
+                "tokens": [
+                  "supervisor"
+                ],
+                "set": {
+                  "roleNormalized": "team_manager",
+                  "roleLevel": "manager"
+                }
+              },
+              {
+                "tokens": [
+                  "manager"
+                ],
+                "set": {
+                  "roleNormalized": "team_manager",
+                  "roleLevel": "manager"
+                }
+              },
+              {
+                "tokens": [
+                  "coordinator"
+                ],
+                "set": {
+                  "roleNormalized": "team_manager",
+                  "roleLevel": "manager"
+                }
+              },
+              {
+                "tokens": [
+                  "lead "
+                ],
+                "set": {
+                  "roleNormalized": "team_manager",
+                  "roleLevel": "manager"
+                }
+              },
+              {
+                "tokens": [
+                  "analyst"
+                ],
+                "set": {
+                  "roleNormalized": "individual",
+                  "roleLevel": "staff"
+                }
+              },
+              {
+                "tokens": [
+                  "engineer"
+                ],
+                "set": {
+                  "roleNormalized": "individual",
+                  "roleLevel": "staff"
+                }
+              },
+              {
+                "tokens": [
+                  "specialist"
+                ],
+                "set": {
+                  "roleNormalized": "individual",
+                  "roleLevel": "staff"
+                }
+              },
+              {
+                "tokens": [
+                  "consultant"
+                ],
+                "set": {
+                  "roleNormalized": "individual",
+                  "roleLevel": "staff"
+                }
+              },
+              {
+                "tokens": [
+                  "assistant"
+                ],
+                "set": {
+                  "roleNormalized": "individual",
+                  "roleLevel": "staff"
+                }
+              }
+            ],
+            "default": {
+              "roleNormalized": "other",
+              "roleLevel": "other"
+            }
+          }
+        ],
+        "rules": [
+          {
+            "id": "unit_head",
+            "points": 20,
+            "condition": {
+              "ref": "lead.roleNormalized",
+              "op": "in",
+              "value": [
+                "owner",
+                "head_of_unit"
+              ]
+            }
+          },
+          {
+            "id": "executive_level",
+            "points": 15,
+            "condition": {
+              "ref": "lead.roleLevel",
+              "op": "==",
+              "value": "executive"
+            }
+          },
+          {
+            "id": "size_mid",
+            "points": 20,
+            "condition": {
+              "ref": "context.teamSize",
+              "op": "in",
+              "value": [
+                "11_20",
+                "21_40",
+                "41_80",
+                "81_160"
+              ]
+            }
+          },
+          {
+            "id": "size_other",
+            "points": 10,
+            "condition": {
+              "ref": "context.teamSize",
+              "op": "in",
+              "value": [
+                "6_10",
+                "161_plus"
+              ]
+            }
+          },
+          {
+            "id": "planned_change",
+            "points": 15,
+            "condition": {
+              "ref": "context.hasPlannedChange",
+              "op": "==",
+              "value": true
+            }
+          },
+          {
+            "id": "priority_constraint",
+            "points": 20,
+            "condition": {
+              "ref": "diagnostic.maxConstraintSeverity",
+              "op": ">=",
+              "value": 78
+            }
+          },
+          {
+            "id": "strong_pathway_fit",
+            "points": 15,
+            "condition": {
+              "ref": "diagnostic.primaryMappingRelevance",
+              "op": ">=",
+              "value": 60
+            }
+          },
+          {
+            "id": "cta_request",
+            "points": 10,
+            "condition": {
+              "ref": "behavior.requestedConsultation",
+              "op": "==",
+              "value": true
+            }
+          }
+        ],
+        "bands": [
+          {
+            "id": "lead_1",
+            "min": 70
+          },
+          {
+            "id": "lead_2",
+            "min": 45
+          },
+          {
+            "id": "lead_3",
+            "min": 0
+          }
+        ]
+      }
+    },
+    "report": {
+      "sections": [
+        {
+          "id": "hero",
+          "kind": "summary",
+          "required": true,
+          "aiAssisted": true
+        },
+        {
+          "id": "dimensions",
+          "kind": "dimensions",
+          "required": true,
+          "aiAssisted": false
+        },
+        {
+          "id": "constraints",
+          "kind": "constraints",
+          "required": true,
+          "aiAssisted": true,
+          "maxItems": 3
+        },
+        {
+          "id": "strengths",
+          "kind": "strengths",
+          "required": true,
+          "aiAssisted": true,
+          "maxItems": 4
+        },
+        {
+          "id": "interactions",
+          "kind": "interactions",
+          "required": true,
+          "aiAssisted": true
+        },
+        {
+          "id": "next_stage_risks",
+          "kind": "risks",
+          "required": true,
+          "aiAssisted": true,
+          "maxItems": 3
+        },
+        {
+          "id": "priorities",
+          "kind": "priorities",
+          "required": true,
+          "aiAssisted": true,
+          "maxItems": 3
+        },
+        {
+          "id": "practical_actions",
+          "kind": "actions",
+          "required": true,
+          "aiAssisted": true
+        },
+        {
+          "id": "validation_agenda",
+          "kind": "validation",
+          "required": true,
+          "aiAssisted": true,
+          "maxItems": 4
+        },
+        {
+          "id": "ai_analysis",
+          "kind": "ai",
+          "required": false,
+          "aiAssisted": true,
+          "maxItems": 6
+        },
+        {
+          "id": "recommended_pathway",
+          "kind": "mappings",
+          "required": true,
+          "aiAssisted": true,
+          "showWhenMappingRecommended": true,
+          "showMappingFallback": true
+        },
+        {
+          "id": "cta",
+          "kind": "cta",
+          "required": true,
+          "aiAssisted": false
+        }
+      ],
+      "validationMinimumItems": 2,
+      "validationFallbacks": [
+        "vf_1",
+        "vf_2"
+      ]
+    },
+    "copyKeys": [
+      "ai.prompt",
+      "landing.benefits",
+      "landing.duration",
+      "landing.methodology",
+      "landing.priceLabel",
+      "landing.reportLabel",
+      "landing.startLabel",
+      "report.analysisMessages",
+      "report.leadGate.benefits",
+      "report.leadGate.body",
+      "report.leadGate.constraintCountLabel",
+      "report.leadGate.eyebrow",
+      "report.leadGate.headline",
+      "report.leadGate.privacyText",
+      "report.leadGate.strengthCountLabel",
+      "report.leadGate.submitLabel",
+      "report.publicCopy.advisoryBridgeIntro",
+      "report.publicCopy.dimensionIntro",
+      "report.publicCopy.frameworkDescriptionLabel",
+      "report.publicCopy.frameworkLinkLabel",
+      "report.publicCopy.frameworkOutcomeLabel",
+      "report.publicCopy.frameworkReasonFallback",
+      "report.publicCopy.leadDeliveryNote",
+      "report.publicCopy.noConstraints",
+      "report.publicCopy.reportIncludesLabel",
+      "report.publicCopy.softCtaLabel",
+      "report.publicCopy.strengthFallback",
+      "report.publicCopy.validationBoundary",
+      "report.publicCopy.validationIntro"
+    ],
+    "meta": {
+      "category": "Research",
+      "tags": [
+        "workflow",
+        "teamwork",
+        "temp"
+      ],
+      "license": "CC0-1.0",
+      "author": "Sam Rivera"
+    }
+  },
+  "locales": {
+    "en": {
+      "schema": 1,
+      "for": {
+        "assessmentId": "temp_workflow_check",
+        "structureVersion": "1.0"
+      },
+      "language": {
+        "code": "en",
+        "name": "English"
+      },
+      "public": {
+        "assessment.description": "A mid-sized assessment with adaptive follow-up questions, to see what a fuller template looks like in the library.",
+        "assessment.name": "Workflow Health Check",
+        "assessment.title": "How Well Does Your Team’s Workflow Hold Up?",
+        "landing.benefits": [
+          "Find out where plans, roles and handoffs wear thin",
+          "See how routines and written knowledge support each other",
+          "Get a short list of practical next steps"
+        ],
+        "landing.duration": "5 to 8 minutes",
+        "landing.methodology": "Short scenarios from everyday work",
+        "landing.priceLabel": "Free Sample",
+        "landing.reportLabel": "Sample Workflow Report",
+        "landing.startLabel": "Start the Check",
+        "lookups.departments.customer_support.label": "Customer support",
+        "lookups.departments.education_training.label": "Education and training",
+        "lookups.departments.engineering.label": "Engineering",
+        "lookups.departments.facilities.label": "Facilities",
+        "lookups.departments.finance_admin.label": "Finance and administration",
+        "lookups.departments.legal_compliance.label": "Legal and compliance",
+        "lookups.departments.logistics.label": "Logistics",
+        "lookups.departments.operations.label": "Operations",
+        "lookups.departments.other.label": "Other",
+        "lookups.departments.people_culture.label": "People and culture",
+        "lookups.departments.product_design.label": "Product and design",
+        "lookups.departments.research.label": "Research",
+        "lookups.departments.sales_marketing.label": "Sales and marketing",
+        "modules.actions.foundationPriorities.fp_1.reason": "No weak spot stands out, so protect the routines that already work.",
+        "modules.actions.foundationPriorities.fp_1.title": "Keep What Works",
+        "modules.actions.foundationPriorities.fp_2.reason": "A few simple measures show strain before it becomes a problem.",
+        "modules.actions.foundationPriorities.fp_2.title": "Watch for Early Strain",
+        "modules.actions.items.decision_log.evidenceOfProgress": "Fewer surprises reported in the weekly sync.",
+        "modules.actions.items.decision_log.firstStep": "Ask one volunteer to draft it and share it for comments.",
+        "modules.actions.items.decision_log.text": "Keep a simple decision log so that the team has one agreed way of working instead of several informal ones.",
+        "modules.actions.items.decision_log.title": "Keep a Simple Decision Log",
+        "modules.actions.items.fixed_rhythm.evidenceOfProgress": "Fewer surprises reported in the weekly sync.",
+        "modules.actions.items.fixed_rhythm.firstStep": "Ask one volunteer to draft it and share it for comments.",
+        "modules.actions.items.fixed_rhythm.text": "Fix the weekly rhythm so that the team has one agreed way of working instead of several informal ones.",
+        "modules.actions.items.fixed_rhythm.title": "Fix the Weekly Rhythm",
+        "modules.actions.items.foundation_metrics.evidenceOfProgress": "People can describe the change without looking it up.",
+        "modules.actions.items.foundation_metrics.firstStep": "Try it on one project for two weeks.",
+        "modules.actions.items.foundation_metrics.text": "Track two simple measures so that the team has one agreed way of working instead of several informal ones.",
+        "modules.actions.items.foundation_metrics.title": "Track Two Simple Measures",
+        "modules.actions.items.foundation_walkthrough.evidenceOfProgress": "The new routine appears in the notes of at least two meetings.",
+        "modules.actions.items.foundation_walkthrough.firstStep": "Hold a thirty-minute session to agree the first version.",
+        "modules.actions.items.foundation_walkthrough.text": "Walk through a typical week together so that the team has one agreed way of working instead of several informal ones.",
+        "modules.actions.items.foundation_walkthrough.title": "Walk Through a Typical Week Together",
+        "modules.actions.items.handoff_checklist.evidenceOfProgress": "Fewer surprises reported in the weekly sync.",
+        "modules.actions.items.handoff_checklist.firstStep": "Try it on one project for two weeks.",
+        "modules.actions.items.handoff_checklist.text": "Use a handoff checklist so that the team has one agreed way of working instead of several informal ones.",
+        "modules.actions.items.handoff_checklist.title": "Use a Handoff Checklist",
+        "modules.actions.items.pair_rotation.evidenceOfProgress": "People can describe the change without looking it up.",
+        "modules.actions.items.pair_rotation.firstStep": "Ask one volunteer to draft it and share it for comments.",
+        "modules.actions.items.pair_rotation.text": "Rotate pairs on key tasks so that the team has one agreed way of working instead of several informal ones.",
+        "modules.actions.items.pair_rotation.title": "Rotate Pairs on Key Tasks",
+        "modules.actions.items.refresh_pages.evidenceOfProgress": "People can describe the change without looking it up.",
+        "modules.actions.items.refresh_pages.firstStep": "Try it on one project for two weeks.",
+        "modules.actions.items.refresh_pages.text": "Refresh the most used pages so that the team has one agreed way of working instead of several informal ones.",
+        "modules.actions.items.refresh_pages.title": "Refresh the Most Used Pages",
+        "modules.actions.items.stabilize_scope.evidenceOfProgress": "Fewer surprises reported in the weekly sync.",
+        "modules.actions.items.stabilize_scope.firstStep": "Ask one volunteer to draft it and share it for comments.",
+        "modules.actions.items.stabilize_scope.text": "Freeze scope for each cycle so that the team has one agreed way of working instead of several informal ones.",
+        "modules.actions.items.stabilize_scope.title": "Freeze Scope for Each Cycle",
+        "modules.actions.items.write_role_charters.evidenceOfProgress": "People can describe the change without looking it up.",
+        "modules.actions.items.write_role_charters.firstStep": "Ask one volunteer to draft it and share it for comments.",
+        "modules.actions.items.write_role_charters.text": "Write one-page role charters so that the team has one agreed way of working instead of several informal ones.",
+        "modules.actions.items.write_role_charters.title": "Write One-Page Role Charters",
+        "modules.constraints.interactions.ir_1.text": "Together, unclear responsibilities between neighbouring roles and decisions that wait for an unnamed approver feed each other, so fixing only one of them is unlikely to hold.",
+        "modules.constraints.interactions.ir_2.text": "Together, information that gets lost between teams and work that waits too long for a second pair of eyes feed each other, so fixing only one of them is unlikely to hold.",
+        "modules.constraints.interactions.ir_3.text": "Together, a routine that slips whenever the week gets busy and work that waits too long for a second pair of eyes feed each other, so fixing only one of them is unlikely to hold.",
+        "modules.constraints.interactions.ir_4.text": "Together, knowledge held by one or two people and written guidance that no longer matches practice feed each other, so fixing only one of them is unlikely to hold.",
+        "modules.constraints.items.blurred_roles.evidenceToCheck": "Look at a sample of recent tasks, messages, and meeting notes for examples of unclear responsibilities between neighbouring roles.",
+        "modules.constraints.items.blurred_roles.focus": "Choose the most frequent case of unclear responsibilities between neighbouring roles and give one person the job of fixing it.",
+        "modules.constraints.items.blurred_roles.name": "Blurred Roles",
+        "modules.constraints.items.blurred_roles.nextStageRisk": "More people and more requests make unclear responsibilities between neighbouring roles more frequent and harder to trace.",
+        "modules.constraints.items.blurred_roles.priorityReason": "Addressing unclear responsibilities between neighbouring roles early frees time that other improvements will need.",
+        "modules.constraints.items.blurred_roles.priorityTitle": "Make Unclear Responsibilities Between Neighbouring Roles Visible",
+        "modules.constraints.items.blurred_roles.riskTitle": "Unclear Responsibilities Between Neighbouring Roles Will Get Harder to Manage",
+        "modules.constraints.items.blurred_roles.systemEffect": "Unclear responsibilities between neighbouring roles adds delay everywhere it appears and weakens trust in the plan.",
+        "modules.constraints.items.blurred_roles.validationQuestion": "Where in the last month did unclear responsibilities between neighbouring roles show up, and who noticed first?",
+        "modules.constraints.items.blurred_roles.whatWeSee": "The answers point to unclear responsibilities between neighbouring roles, with the supporting signals weaker than the rest of the picture.",
+        "modules.constraints.items.blurred_roles.whyItMatters": "Left alone, unclear responsibilities between neighbouring roles tends to grow with every added person and every added request.",
+        "modules.constraints.items.drifting_cadence.evidenceToCheck": "Compare what people say with a handful of recent records that show a routine that slips whenever the week gets busy.",
+        "modules.constraints.items.drifting_cadence.focus": "Pick one visible example of a routine that slips whenever the week gets busy and agree a small, named change for it.",
+        "modules.constraints.items.drifting_cadence.name": "Drifting Cadence",
+        "modules.constraints.items.drifting_cadence.nextStageRisk": "With growth, a routine that slips whenever the week gets busy will affect more teams before anyone notices.",
+        "modules.constraints.items.drifting_cadence.priorityReason": "Addressing a routine that slips whenever the week gets busy early frees time that other improvements will need.",
+        "modules.constraints.items.drifting_cadence.priorityTitle": "Reduce a Routine That Slips Whenever the Week Gets Busy",
+        "modules.constraints.items.drifting_cadence.riskTitle": "A Routine That Slips Whenever the Week Gets Busy Will Get Harder to Manage",
+        "modules.constraints.items.drifting_cadence.systemEffect": "A routine that slips whenever the week gets busy pushes extra effort onto the people who notice it.",
+        "modules.constraints.items.drifting_cadence.validationQuestion": "Where in the last month did a routine that slips whenever the week gets busy show up, and who noticed first?",
+        "modules.constraints.items.drifting_cadence.whatWeSee": "There are signs of a routine that slips whenever the week gets busy, and the related signals sit below the level of the other areas.",
+        "modules.constraints.items.drifting_cadence.whyItMatters": "Left alone, a routine that slips whenever the week gets busy tends to grow with every added person and every added request.",
+        "modules.constraints.items.idle_experiments.evidenceToCheck": "Compare what people say with a handful of recent records that show ideas that are discussed but rarely tried.",
+        "modules.constraints.items.idle_experiments.focus": "Start with the case of ideas that are discussed but rarely tried that people mention most often.",
+        "modules.constraints.items.idle_experiments.name": "Idle Experiments",
+        "modules.constraints.items.idle_experiments.nextStageRisk": "More people and more requests make ideas that are discussed but rarely tried more frequent and harder to trace.",
+        "modules.constraints.items.idle_experiments.priorityReason": "Addressing ideas that are discussed but rarely tried early frees time that other improvements will need.",
+        "modules.constraints.items.idle_experiments.priorityTitle": "Reduce Ideas That Are Discussed but Rarely Tried",
+        "modules.constraints.items.idle_experiments.riskTitle": "Ideas That Are Discussed but Rarely Tried Will Get Harder to Manage",
+        "modules.constraints.items.idle_experiments.systemEffect": "Ideas that are discussed but rarely tried pushes extra effort onto the people who notice it.",
+        "modules.constraints.items.idle_experiments.validationQuestion": "Which recent example best shows ideas that are discussed but rarely tried, and what did it cost?",
+        "modules.constraints.items.idle_experiments.whatWeSee": "The answers point to ideas that are discussed but rarely tried, with the supporting signals weaker than the rest of the picture.",
+        "modules.constraints.items.idle_experiments.whyItMatters": "As more work flows through the team, ideas that are discussed but rarely tried turns from a nuisance into a regular delay.",
+        "modules.constraints.items.lossy_handoffs.evidenceToCheck": "Review the last few weeks of work items and mark where information that gets lost between teams appeared.",
+        "modules.constraints.items.lossy_handoffs.focus": "Start with the case of information that gets lost between teams that people mention most often.",
+        "modules.constraints.items.lossy_handoffs.name": "Lossy Handoffs",
+        "modules.constraints.items.lossy_handoffs.nextStageRisk": "With growth, information that gets lost between teams will affect more teams before anyone notices.",
+        "modules.constraints.items.lossy_handoffs.priorityReason": "A small change to information that gets lost between teams is cheap now and gets harder later.",
+        "modules.constraints.items.lossy_handoffs.priorityTitle": "Reduce Information That Gets Lost Between Teams",
+        "modules.constraints.items.lossy_handoffs.riskTitle": "Information That Gets Lost Between Teams Will Get Harder to Manage",
+        "modules.constraints.items.lossy_handoffs.systemEffect": "Information that gets lost between teams adds delay everywhere it appears and weakens trust in the plan.",
+        "modules.constraints.items.lossy_handoffs.validationQuestion": "How often does information that gets lost between teams come up, and who deals with it today?",
+        "modules.constraints.items.lossy_handoffs.whatWeSee": "Several answers describe information that gets lost between teams, which stands out against the other areas.",
+        "modules.constraints.items.lossy_handoffs.whyItMatters": "Because information that gets lost between teams touches many tasks, small effects add up across the quarter.",
+        "modules.constraints.items.review_queue.evidenceToCheck": "Compare what people say with a handful of recent records that show work that waits too long for a second pair of eyes.",
+        "modules.constraints.items.review_queue.focus": "Choose the most frequent case of work that waits too long for a second pair of eyes and give one person the job of fixing it.",
+        "modules.constraints.items.review_queue.name": "Review Queue",
+        "modules.constraints.items.review_queue.nextStageRisk": "More people and more requests make work that waits too long for a second pair of eyes more frequent and harder to trace.",
+        "modules.constraints.items.review_queue.priorityReason": "A small change to work that waits too long for a second pair of eyes is cheap now and gets harder later.",
+        "modules.constraints.items.review_queue.priorityTitle": "Reduce Work That Waits Too Long for a Second Pair of Eyes",
+        "modules.constraints.items.review_queue.riskTitle": "Work That Waits Too Long for a Second Pair of Eyes Will Cost More Over Time",
+        "modules.constraints.items.review_queue.systemEffect": "Work that waits too long for a second pair of eyes adds delay everywhere it appears and weakens trust in the plan.",
+        "modules.constraints.items.review_queue.validationQuestion": "How often does work that waits too long for a second pair of eyes come up, and who deals with it today?",
+        "modules.constraints.items.review_queue.whatWeSee": "There are signs of work that waits too long for a second pair of eyes, and the related signals sit below the level of the other areas.",
+        "modules.constraints.items.review_queue.whyItMatters": "Because work that waits too long for a second pair of eyes touches many tasks, small effects add up across the quarter.",
+        "modules.constraints.items.single_expert_risk.evidenceToCheck": "Compare what people say with a handful of recent records that show knowledge held by one or two people.",
+        "modules.constraints.items.single_expert_risk.focus": "Choose the most frequent case of knowledge held by one or two people and give one person the job of fixing it.",
+        "modules.constraints.items.single_expert_risk.name": "Single-Expert Risk",
+        "modules.constraints.items.single_expert_risk.nextStageRisk": "A larger team multiplies the cases of knowledge held by one or two people.",
+        "modules.constraints.items.single_expert_risk.priorityReason": "A small change to knowledge held by one or two people is cheap now and gets harder later.",
+        "modules.constraints.items.single_expert_risk.priorityTitle": "Reduce Knowledge Held by One or Two People",
+        "modules.constraints.items.single_expert_risk.riskTitle": "Knowledge Held by One or Two People Will Spread as the Team Grows",
+        "modules.constraints.items.single_expert_risk.systemEffect": "Knowledge held by one or two people adds delay everywhere it appears and weakens trust in the plan.",
+        "modules.constraints.items.single_expert_risk.validationQuestion": "Which recent example best shows knowledge held by one or two people, and what did it cost?",
+        "modules.constraints.items.single_expert_risk.whatWeSee": "The answers point to knowledge held by one or two people, with the supporting signals weaker than the rest of the picture.",
+        "modules.constraints.items.single_expert_risk.whyItMatters": "As more work flows through the team, knowledge held by one or two people turns from a nuisance into a regular delay.",
+        "modules.constraints.items.stale_documentation.evidenceToCheck": "Review the last few weeks of work items and mark where written guidance that no longer matches practice appeared.",
+        "modules.constraints.items.stale_documentation.focus": "Start with the case of written guidance that no longer matches practice that people mention most often.",
+        "modules.constraints.items.stale_documentation.name": "Stale Documentation",
+        "modules.constraints.items.stale_documentation.nextStageRisk": "More people and more requests make written guidance that no longer matches practice more frequent and harder to trace.",
+        "modules.constraints.items.stale_documentation.priorityReason": "A small change to written guidance that no longer matches practice is cheap now and gets harder later.",
+        "modules.constraints.items.stale_documentation.priorityTitle": "Reduce Written Guidance That No Longer Matches Practice",
+        "modules.constraints.items.stale_documentation.riskTitle": "Written Guidance That No Longer Matches Practice Will Spread as the Team Grows",
+        "modules.constraints.items.stale_documentation.systemEffect": "Written guidance that no longer matches practice slows the neighbouring areas and hides their real state.",
+        "modules.constraints.items.stale_documentation.validationQuestion": "How often does written guidance that no longer matches practice come up, and who deals with it today?",
+        "modules.constraints.items.stale_documentation.whatWeSee": "Several answers describe written guidance that no longer matches practice, which stands out against the other areas.",
+        "modules.constraints.items.stale_documentation.whyItMatters": "Left alone, written guidance that no longer matches practice tends to grow with every added person and every added request.",
+        "modules.constraints.items.stalled_decisions.evidenceToCheck": "Compare what people say with a handful of recent records that show decisions that wait for an unnamed approver.",
+        "modules.constraints.items.stalled_decisions.focus": "Pick one visible example of decisions that wait for an unnamed approver and agree a small, named change for it.",
+        "modules.constraints.items.stalled_decisions.name": "Stalled Decisions",
+        "modules.constraints.items.stalled_decisions.nextStageRisk": "More people and more requests make decisions that wait for an unnamed approver more frequent and harder to trace.",
+        "modules.constraints.items.stalled_decisions.priorityReason": "Several other findings ease once decisions that wait for an unnamed approver is under control.",
+        "modules.constraints.items.stalled_decisions.priorityTitle": "Make Decisions That Wait for an Unnamed Approver Visible",
+        "modules.constraints.items.stalled_decisions.riskTitle": "Decisions That Wait for an Unnamed Approver Will Get Harder to Manage",
+        "modules.constraints.items.stalled_decisions.systemEffect": "Decisions that wait for an unnamed approver adds delay everywhere it appears and weakens trust in the plan.",
+        "modules.constraints.items.stalled_decisions.validationQuestion": "Where in the last month did decisions that wait for an unnamed approver show up, and who noticed first?",
+        "modules.constraints.items.stalled_decisions.whatWeSee": "Several answers describe decisions that wait for an unnamed approver, which stands out against the other areas.",
+        "modules.constraints.items.stalled_decisions.whyItMatters": "Because decisions that wait for an unnamed approver touches many tasks, small effects add up across the quarter.",
+        "modules.constraints.items.unstable_plans.evidenceToCheck": "Look at a sample of recent tasks, messages, and meeting notes for examples of plans that change faster than the team can follow.",
+        "modules.constraints.items.unstable_plans.focus": "Pick one visible example of plans that change faster than the team can follow and agree a small, named change for it.",
+        "modules.constraints.items.unstable_plans.name": "Unstable Plans",
+        "modules.constraints.items.unstable_plans.nextStageRisk": "With growth, plans that change faster than the team can follow will affect more teams before anyone notices.",
+        "modules.constraints.items.unstable_plans.priorityReason": "Addressing plans that change faster than the team can follow early frees time that other improvements will need.",
+        "modules.constraints.items.unstable_plans.priorityTitle": "Make Plans That Change Faster Than the Team Can Follow Visible",
+        "modules.constraints.items.unstable_plans.riskTitle": "Plans That Change Faster Than the Team Can Follow Will Cost More Over Time",
+        "modules.constraints.items.unstable_plans.systemEffect": "Plans that change faster than the team can follow pushes extra effort onto the people who notice it.",
+        "modules.constraints.items.unstable_plans.validationQuestion": "How often does plans that change faster than the team can follow come up, and who deals with it today?",
+        "modules.constraints.items.unstable_plans.whatWeSee": "The answers point to plans that change faster than the team can follow, with the supporting signals weaker than the rest of the picture.",
+        "modules.constraints.items.unstable_plans.whyItMatters": "As more work flows through the team, plans that change faster than the team can follow turns from a nuisance into a regular delay.",
+        "modules.constraints.severityBands.sev_1.label": "Needs Attention Soon",
+        "modules.constraints.severityBands.sev_2.label": "Worth Planning For",
+        "modules.constraints.severityBands.sev_3.label": "Worth Watching",
+        "modules.contradictions.named_roles_vs_escalation.validationTopic": "Roles may be written down while real authority still sits elsewhere.",
+        "modules.contradictions.rhythm_vs_single_expert.validationTopic": "The routine may run on time while key knowledge stays with one person.",
+        "modules.lead.fields.company.label": "Organisation",
+        "modules.lead.fields.firstName.label": "Given name",
+        "modules.lead.fields.lastName.label": "Family name",
+        "modules.lead.fields.marketingOptIn.label": "Keep me posted now and then.",
+        "modules.lead.fields.phone.label": "Phone number",
+        "modules.lead.fields.role.label": "Job title",
+        "modules.lead.fields.website.label": "Website",
+        "modules.lead.fields.workEmail.label": "Business email",
+        "modules.mappings.targets.CADENCE.description": "A guided programme that sets up planning, roles, handoffs and a regular rhythm.",
+        "modules.mappings.targets.CADENCE.name": "Operating Rhythm Programme",
+        "modules.mappings.targets.CADENCE.outcome": "A short written plan for roles, handoffs and a fixed rhythm, with named owners.",
+        "modules.mappings.targets.CADENCE.title": "Steady Operations Support",
+        "modules.mappings.targets.TRIAL.description": "A simple way to run small trials and follow them up.",
+        "modules.mappings.targets.TRIAL.name": "Experiment Habit",
+        "modules.mappings.targets.TRIAL.outcome": "A trial template and a monthly review slot.",
+        "modules.mappings.targets.TRIAL.title": "Experiment Habit",
+        "modules.patterns.cadence_fragile.name": "Cadence-Fragile Operations",
+        "modules.patterns.handoff_heavy.name": "Handoff-Heavy Operations",
+        "modules.patterns.plan_strained.name": "Plan-Strained Operations",
+        "modules.patterns.role_blurred.name": "Role-Blurred Operations",
+        "modules.patterns.steady_operations.name": "Steady Operations",
+        "modules.strengths.dimensions.CADN.relativeSummary": "This suggests comparatively better cadence, which a few real examples should confirm.",
+        "modules.strengths.dimensions.CADN.summary": "The team shows consistent evidence of dependable cadence.",
+        "modules.strengths.dimensions.DOCS.relativeSummary": "This suggests comparatively better documentation, which a few real examples should confirm.",
+        "modules.strengths.dimensions.DOCS.summary": "The team shows consistent evidence of dependable documentation.",
+        "modules.strengths.dimensions.HAND.relativeSummary": "This suggests comparatively better handoffs, which a few real examples should confirm.",
+        "modules.strengths.dimensions.HAND.summary": "The team shows consistent evidence of dependable handoffs.",
+        "modules.strengths.dimensions.PLAN.relativeSummary": "This suggests comparatively better planning, which a few real examples should confirm.",
+        "modules.strengths.dimensions.PLAN.summary": "The team shows consistent evidence of dependable planning.",
+        "modules.strengths.dimensions.ROLE.relativeSummary": "This suggests comparatively better role clarity, which a few real examples should confirm.",
+        "modules.strengths.dimensions.ROLE.summary": "The team shows consistent evidence of dependable role clarity.",
+        "narrative.cta.bodyConstraint": "Go through the evidence behind {constraint|lower} and pick the first change.",
+        "narrative.cta.bodyMapping": "Go through the evidence and decide if {mapping} suits your team.",
+        "narrative.cta.bodyNone": "Test the findings against a few real examples and decide what to protect as the team changes.",
+        "narrative.cta.boundary": "A self-assessment shows a likely pattern, not the causes, and not how work really moves between people.",
+        "narrative.cta.bridgeConstraints": "A short session could test the evidence behind {constraints|lower} and turn it into an ordered plan.",
+        "narrative.cta.bridgeNone": "A short session could test your strong areas against coming changes and settle a few simple measures.",
+        "narrative.cta.headline": "Make a Plan From These Findings.",
+        "narrative.cta.label": "Plan Next Steps",
+        "narrative.interactions.none": "No weak spots seem to reinforce each other. Keep your routines and watch for strain.",
+        "narrative.interactions.pair": "{first}. Alongside that, {second|lowerFirst}. The two reinforce each other, so a fix for one alone may not last.",
+        "narrative.interactions.single": "{effect}. Removing the cause helps more than treating the symptom.",
+        "narrative.mappings.fallbackBody": "The evidence points to no single path yet. A short conversation can sort out which finding to check first.",
+        "narrative.mappings.fallbackHeadline": "Choose a Path Together",
+        "narrative.mappings.fallbackLabel": "Show Options",
+        "narrative.mappings.reasonConstraints": "It fits because {constraints|lower} rank highest among the well-supported findings.",
+        "narrative.mappings.reasonSignals": "It fits because the closer look found a clear gap in this area.",
+        "narrative.strengths.foundation": "These areas show steady evidence, so you can build on them.",
+        "narrative.strengths.relative": "No area is clearly proven yet. {dimension|lower} looks best relative to the rest. {summary}",
+        "narrative.summary.implication": "A good first step is {priorities|lower}. After that, see whether everyday work reflects the change.",
+        "narrative.summary.implicationNone": "Keep the routines that work and watch for early signs of strain.",
+        "narrative.summary.noConstraint": "Nothing in your answers stood out as a clear problem.",
+        "narrative.summary.pattern": "Taken together, they look like a {pattern|lower} situation.",
+        "narrative.summary.strongestArea": "Your answers are most consistent in {area|lower}.",
+        "narrative.summary.topConstraint": "The first thing to tackle is {constraint|lower}.",
+        "narrative.validation.contradictionEvidence": "Set what people say about the routine against recent records and against what the doers report.",
+        "narrative.validation.dimensionEvidence": "Collect recent examples from more than one person and set them beside the answers.",
+        "narrative.validation.dimensionQuestion": "Does {dimension|lower} hold up for different people and on different days?",
+        "narrative.validation.fallbackEvidence": "Look at a handful of recent tasks and notes to see if the pattern shows up.",
+        "narrative.validation.fallbacks.vf_1": "Which everyday habits fit these answers, and which do not?",
+        "narrative.validation.fallbacks.vf_2": "Where do colleagues describe the same routine differently?",
+        "phases.adaptive.intro": "These questions go deeper into the areas that look most relevant so far.",
+        "phases.adaptive.label": "Closer Look",
+        "phases.clarifier.intro": "A last question to settle two answers that point in different directions.",
+        "phases.clarifier.label": "One More Check",
+        "phases.context.intro": "A few facts about the team help place the later answers.",
+        "phases.context.label": "About the Team",
+        "phases.core.intro": "Pick the option that matches what usually happens, not what the written process says.",
+        "phases.core.label": "Everyday Situations",
+        "questions.C01.options.11_20.label": "11 to 20 people",
+        "questions.C01.options.161_plus.label": "More than 160 people",
+        "questions.C01.options.21_40.label": "21 to 40 people",
+        "questions.C01.options.2_5.label": "2 to 5 people",
+        "questions.C01.options.41_80.label": "41 to 80 people",
+        "questions.C01.options.6_10.label": "6 to 10 people",
+        "questions.C01.options.81_160.label": "81 to 160 people",
+        "questions.C01.text": "How many people work in your team or unit?",
+        "questions.C02.text": "Which department is closest to your team?",
+        "questions.C03.options.fast_growth.label": "Growing quickly",
+        "questions.C03.options.gradual_growth.label": "Growing at a gentle pace",
+        "questions.C03.options.new_mandate.label": "Taking on a new mandate",
+        "questions.C03.options.reorganising.label": "Being reorganised",
+        "questions.C03.options.steady_state.label": "Steady and predictable",
+        "questions.C03.options.wind_down.label": "Shrinking or winding down",
+        "questions.C03.text": "Which phase is the team in right now?",
+        "questions.C04.options.cost_cuts.label": "Cost reductions",
+        "questions.C04.options.lead_change.label": "A change of team lead",
+        "questions.C04.options.merger.label": "A merger with another team",
+        "questions.C04.options.more_people.label": "More people joining",
+        "questions.C04.options.new_budget.label": "A new budget cycle",
+        "questions.C04.options.new_service.label": "A new service line",
+        "questions.C04.options.new_site.label": "A new site or office",
+        "questions.C04.options.none.label": "Nothing notable",
+        "questions.C04.options.restructure.label": "A restructure",
+        "questions.C04.text": "Which changes are planned in the next twelve months? Choose up to three.",
+        "questions.C05.options.few_experiments.label": "We rarely try new approaches",
+        "questions.C05.options.lost_handoffs.label": "Work gets lost between teams",
+        "questions.C05.options.meeting_fatigue.label": "Too many meetings",
+        "questions.C05.options.outdated_pages.label": "Pages are out of date",
+        "questions.C05.options.shifting_plans.label": "Plans keep shifting",
+        "questions.C05.options.single_experts.label": "Only a few people know how things work",
+        "questions.C05.options.slow_decisions.label": "Choices wait too long for an answer",
+        "questions.C05.options.unclear_owners.label": "Nobody is sure who owns what",
+        "questions.C05.text": "Which challenges feel most real today? Choose up to three.",
+        "questions.CL01.options.a.label": "The team handles it calmly and records what it learned, in practice",
+        "questions.CL01.options.b.label": "It works for the main cases, not for the unusual ones",
+        "questions.CL01.options.c.label": "It depends on who happens to be around",
+        "questions.CL01.options.d.label": "It stalls until someone steps in personally",
+        "questions.CL01.text": "When a new request arrives mid-cycle, what usually happens with delivery estimates?",
+        "questions.D01.options.a.label": "Everyone knows the routine and follows it, across the team",
+        "questions.D01.options.b.label": "It takes a short conversation to settle, then moves on",
+        "questions.D01.options.c.label": "It takes several rounds of messages before it is settled",
+        "questions.D01.options.d.label": "Nobody is quite sure what should happen next",
+        "questions.D01.text": "When two requests compete for the same people, what usually happens with decision records?",
+        "questions.D02.options.a.label": "It is sorted out quickly with little discussion, over the last few months",
+        "questions.D02.options.b.label": "Most of it works, with a few rough edges",
+        "questions.D02.options.c.label": "It depends on who happens to be around",
+        "questions.D02.options.d.label": "It is dropped or handled differently each time",
+        "questions.D02.text": "When a deadline moves forward, what usually happens with how-to pages?",
+        "questions.D03.options.a.label": "The usual steps work and the effect is barely noticed",
+        "questions.D03.options.b.label": "It works for the main cases, not for the unusual ones",
+        "questions.D03.options.c.label": "It slows down noticeably until someone senior joins in",
+        "questions.D03.options.d.label": "It is usually discovered late, after damage is done",
+        "questions.D03.text": "When a new request arrives mid-cycle, what usually happens with team glossaries?",
+        "questions.H01.options.a.label": "The team handles it calmly and records what it learned",
+        "questions.H01.options.b.label": "Normally fine, with occasional delays",
+        "questions.H01.options.c.label": "It takes several rounds of messages before it is settled",
+        "questions.H01.options.d.label": "It ends in confusion and is picked up again much later",
+        "questions.H01.text": "When a customer escalates a problem, what usually happens with review requests?",
+        "questions.H02.options.a.label": "People adjust on their own and keep the work moving, across the team",
+        "questions.H02.options.b.label": "It works for the main cases, not for the unusual ones",
+        "questions.H02.options.c.label": "It slows down noticeably until someone senior joins in",
+        "questions.H02.options.d.label": "It stalls until someone steps in personally",
+        "questions.H02.text": "When a colleague is out for a week, what usually happens with status updates?",
+        "questions.H03.options.a.label": "The team handles it calmly and records what it learned",
+        "questions.H03.options.b.label": "Most of it works, with a few rough edges",
+        "questions.H03.options.c.label": "Different people handle it in different ways",
+        "questions.H03.options.d.label": "It is usually discovered late, after damage is done",
+        "questions.H03.text": "When a milestone is missed, what usually happens with status updates?",
+        "questions.I01.options.a.label": "It carries on smoothly and nobody has to step in",
+        "questions.I01.options.b.label": "It takes a short conversation to settle, then moves on",
+        "questions.I01.options.c.label": "It depends on who happens to be around",
+        "questions.I01.options.d.label": "It is usually discovered late, after damage is done",
+        "questions.I01.text": "When a colleague is out for a week, what usually happens with the shared work?",
+        "questions.I02.options.a.label": "It is sorted out quickly with little discussion, week to week",
+        "questions.I02.options.b.label": "It usually goes fine, though someone needs to remind people",
+        "questions.I02.options.c.label": "It works only when people put in extra hours",
+        "questions.I02.options.d.label": "It ends in confusion and is picked up again much later",
+        "questions.I02.text": "When priorities are reset by management, what usually happens with the shared work?",
+        "questions.I03.options.a.label": "People adjust on their own and keep the work moving",
+        "questions.I03.options.b.label": "It usually goes fine, though someone needs to remind people",
+        "questions.I03.options.c.label": "It slows down noticeably until someone senior joins in",
+        "questions.I03.options.d.label": "Nobody is quite sure what should happen next",
+        "questions.I03.text": "When a deadline moves forward, what usually happens with the shared work?",
+        "questions.P01.options.a.label": "The usual steps work and the effect is barely noticed",
+        "questions.P01.options.b.label": "It works for the main cases, not for the unusual ones",
+        "questions.P01.options.c.label": "It slows down noticeably until someone senior joins in",
+        "questions.P01.options.d.label": "It is usually discovered late, after damage is done",
+        "questions.P01.text": "When a customer escalates a problem, what usually happens with the project roadmap?",
+        "questions.P02.options.a.label": "People adjust on their own and keep the work moving, across the team",
+        "questions.P02.options.b.label": "Normally fine, with occasional delays",
+        "questions.P02.options.c.label": "Parts of it are forgotten until a problem appears",
+        "questions.P02.options.d.label": "It is dropped or handled differently each time",
+        "questions.P02.text": "When a task changes hands, what usually happens with the quarterly plan?",
+        "questions.P03.options.a.label": "Everyone knows the routine and follows it, across the team",
+        "questions.P03.options.b.label": "It usually goes fine, though someone needs to remind people",
+        "questions.P03.options.c.label": "It slows down noticeably until someone senior joins in",
+        "questions.P03.options.d.label": "It is dropped or handled differently each time",
+        "questions.P03.text": "When a new request arrives mid-cycle, what usually happens with sprint scope?",
+        "questions.Q01.options.a.label": "The usual steps work and the effect is barely noticed",
+        "questions.Q01.options.b.label": "It takes a short conversation to settle, then moves on",
+        "questions.Q01.options.c.label": "It slows down noticeably until someone senior joins in",
+        "questions.Q01.options.d.label": "It is dropped or handled differently each time",
+        "questions.Q01.text": "When two requests compete for the same people, what usually happens with job descriptions?",
+        "questions.Q02.options.a.label": "People adjust on their own and keep the work moving, in practice",
+        "questions.Q02.options.b.label": "Normally fine, with occasional delays",
+        "questions.Q02.options.c.label": "Different people handle it in different ways",
+        "questions.Q02.options.d.label": "It stalls until someone steps in personally",
+        "questions.Q02.text": "When a customer escalates a problem, what usually happens with status updates?",
+        "questions.Q03.options.a.label": "It is sorted out quickly with little discussion",
+        "questions.Q03.options.b.label": "The core steps happen, but details get missed now and then",
+        "questions.Q03.options.c.label": "It takes several rounds of messages before it is settled",
+        "questions.Q03.options.d.label": "It ends in confusion and is picked up again much later",
+        "questions.Q03.text": "When a milestone is missed, what usually happens with sprint scope?",
+        "questions.Q04.options.a.label": "The team handles it calmly and records what it learned, across the team",
+        "questions.Q04.options.b.label": "Normally fine, with occasional delays",
+        "questions.Q04.options.c.label": "It takes several rounds of messages before it is settled",
+        "questions.Q04.options.d.label": "Nobody is quite sure what should happen next",
+        "questions.Q04.text": "When someone new joins, what usually happens with priority calls?",
+        "questions.Q05.options.a.label": "Everyone knows the routine and follows it",
+        "questions.Q05.options.b.label": "Most of it works, with a few rough edges",
+        "questions.Q05.options.c.label": "It slows down noticeably until someone senior joins in",
+        "questions.Q05.options.d.label": "It is dropped or handled differently each time",
+        "questions.Q05.text": "When a deadline moves forward, what usually happens with stand-up meetings?",
+        "questions.Q06.options.a.label": "The team handles it calmly and records what it learned, in practice",
+        "questions.Q06.options.b.label": "It takes a short conversation to settle, then moves on",
+        "questions.Q06.options.c.label": "Parts of it are forgotten until a problem appears",
+        "questions.Q06.options.d.label": "Nobody is quite sure what should happen next",
+        "questions.Q06.text": "When a task changes hands, what usually happens with onboarding guides?",
+        "questions.Q07.options.a.label": "People adjust on their own and keep the work moving",
+        "questions.Q07.options.b.label": "It works for the main cases, not for the unusual ones",
+        "questions.Q07.options.c.label": "It depends on who happens to be around",
+        "questions.Q07.options.d.label": "Nobody is quite sure what should happen next",
+        "questions.Q07.text": "When a milestone is missed, what usually happens with cover for absences?",
+        "questions.Q08.options.a.label": "The usual steps work and the effect is barely noticed",
+        "questions.Q08.options.b.label": "The core steps happen, but details get missed now and then",
+        "questions.Q08.options.c.label": "It depends on who happens to be around",
+        "questions.Q08.options.d.label": "It ends in confusion and is picked up again much later",
+        "questions.Q08.text": "When a customer escalates a problem, what usually happens with runbooks?",
+        "questions.Q09.options.a.label": "Everyone knows the routine and follows it, over the last few months",
+        "questions.Q09.options.b.label": "Most of it works, with a few rough edges",
+        "questions.Q09.options.c.label": "Parts of it are forgotten until a problem appears",
+        "questions.Q09.options.d.label": "Nobody is quite sure what should happen next",
+        "questions.Q09.text": "When a deadline moves forward, what usually happens with status updates?",
+        "questions.Q10.options.a.label": "The team handles it calmly and records what it learned",
+        "questions.Q10.options.b.label": "The core steps happen, but details get missed now and then",
+        "questions.Q10.options.c.label": "Parts of it are forgotten until a problem appears",
+        "questions.Q10.options.d.label": "It causes visible delays for other teams",
+        "questions.Q10.text": "When a new request arrives mid-cycle, what usually happens with monthly reviews?",
+        "questions.Q11.options.a.label": "It carries on smoothly and nobody has to step in, in practice",
+        "questions.Q11.options.b.label": "Normally fine, with occasional delays",
+        "questions.Q11.options.c.label": "It slows down noticeably until someone senior joins in",
+        "questions.Q11.options.d.label": "It is dropped or handled differently each time",
+        "questions.Q11.text": "When someone new joins, what usually happens with sprint scope?",
+        "questions.Q12.options.a.label": "The usual steps work and the effect is barely noticed",
+        "questions.Q12.options.b.label": "The core steps happen, but details get missed now and then",
+        "questions.Q12.options.c.label": "Different people handle it in different ways",
+        "questions.Q12.options.d.label": "Nobody is quite sure what should happen next",
+        "questions.Q12.text": "When a deadline moves forward, what usually happens with team glossaries?",
+        "questions.Q13.options.a.label": "People adjust on their own and keep the work moving, week to week",
+        "questions.Q13.options.b.label": "It usually goes fine, though someone needs to remind people",
+        "questions.Q13.options.c.label": "It works only when people put in extra hours",
+        "questions.Q13.options.d.label": "It ends in confusion and is picked up again much later",
+        "questions.Q13.text": "When a task changes hands, what usually happens with onboarding guides?",
+        "questions.Q14.text": "Anything else about the way the team works that the questions did not cover? (optional)",
+        "questions.R01.options.a.label": "Everyone knows the routine and follows it, in practice",
+        "questions.R01.options.b.label": "Most of it works, with a few rough edges",
+        "questions.R01.options.c.label": "Different people handle it in different ways",
+        "questions.R01.options.d.label": "Nobody is quite sure what should happen next",
+        "questions.R01.text": "When the team returns from a holiday break, what usually happens with approval rights?",
+        "questions.R02.options.a.label": "It carries on smoothly and nobody has to step in",
+        "questions.R02.options.b.label": "It works for the main cases, not for the unusual ones",
+        "questions.R02.options.c.label": "Parts of it are forgotten until a problem appears",
+        "questions.R02.options.d.label": "Nobody is quite sure what should happen next",
+        "questions.R02.text": "When a colleague is out for a week, what usually happens with job descriptions?",
+        "questions.R03.options.a.label": "The team handles it calmly and records what it learned, week to week",
+        "questions.R03.options.b.label": "Normally fine, with occasional delays",
+        "questions.R03.options.c.label": "Parts of it are forgotten until a problem appears",
+        "questions.R03.options.d.label": "It ends in confusion and is picked up again much later",
+        "questions.R03.text": "When priorities are reset by management, what usually happens with on-call duties?",
+        "report.analysisMessages": [
+          "Reading your answers",
+          "Linking the signals",
+          "Weighing the evidence",
+          "Preparing your report"
+        ],
+        "report.leadGate.benefits": [
+          "Your overall score and working pattern",
+          "Ranked weak spots and strengths",
+          "Practical steps and questions to check"
+        ],
+        "report.leadGate.body": "We found what works well and what holds the team back. Enter your details to open the full report.",
+        "report.leadGate.constraintCountLabel": "Weak Spots Found",
+        "report.leadGate.eyebrow": "Check Complete",
+        "report.leadGate.headline": "Your Report Is Ready.",
+        "report.leadGate.privacyText": "Your details are used to deliver the report. News by email needs separate consent.",
+        "report.leadGate.strengthCountLabel": "Supported Strengths",
+        "report.leadGate.submitLabel": "Open My Report",
+        "report.publicCopy.advisoryBridgeIntro": "Next, compare the pattern with real examples before you change anything.",
+        "report.publicCopy.dimensionIntro": "Scores run from 0 to 100, and a higher score means the routine holds up better. They describe this check only and are no benchmark.",
+        "report.publicCopy.frameworkDescriptionLabel": "How It Helps",
+        "report.publicCopy.frameworkLinkLabel": "Learn More",
+        "report.publicCopy.frameworkOutcomeLabel": "What You Get",
+        "report.publicCopy.frameworkReasonFallback": "Suggested because your findings fit it well.",
+        "report.publicCopy.leadDeliveryNote": "Your report opens right away, and a copy goes to your email.",
+        "report.publicCopy.noConstraints": "No clear weak spot showed up. Protect what works and watch for early strain.",
+        "report.publicCopy.reportIncludesLabel": "Your Report Includes",
+        "report.publicCopy.softCtaLabel": "Talk About the Findings",
+        "report.publicCopy.strengthFallback": "A well-supported foundation.",
+        "report.publicCopy.validationBoundary": "A self-assessment shows a likely pattern. It cannot confirm the cause or how work really flows.",
+        "report.publicCopy.validationIntro": "Use these checks to confirm the cause before you pick a change.",
+        "scoring.bands.band_1.label": "Very Steady",
+        "scoring.bands.band_2.label": "Mostly Steady With a Few Weak Spots",
+        "scoring.bands.band_3.label": "Mixed, With Real Friction",
+        "scoring.bands.band_4.label": "Several Weak Foundations",
+        "scoring.bands.band_5.label": "Fragile and Person-Dependent",
+        "sections.ai_analysis.title": "A Closer Reading",
+        "sections.constraints.title": "Where Work Gets Stuck",
+        "sections.cta.title": "Plan Your Next Step",
+        "sections.dimensions.title": "Scores per Area",
+        "sections.hero.title": "Your Workflow in Brief",
+        "sections.interactions.title": "How the Weak Spots Interact",
+        "sections.next_stage_risks.title": "What Growth Will Strain",
+        "sections.practical_actions.title": "Practical Next Steps",
+        "sections.priorities.title": "First Moves",
+        "sections.recommended_pathway.title": "Suggested Path",
+        "sections.strengths.title": "Where You Are Strong",
+        "sections.validation_agenda.title": "Points to Check",
+        "taxonomy.dimensions.CADN.name": "Cadence",
+        "taxonomy.dimensions.DOCS.name": "Documentation",
+        "taxonomy.dimensions.HAND.name": "Handoffs",
+        "taxonomy.dimensions.PLAN.name": "Planning",
+        "taxonomy.dimensions.ROLE.name": "Role Clarity"
+      },
+      "private": {
+        "ai.prompt": "(sample) Explain the deterministic findings in plain language. Do not change scores or invent evidence.",
+        "internal.modules.lead.bands.lead_1.label": "High Interest",
+        "internal.modules.lead.bands.lead_2.label": "Some Interest",
+        "internal.modules.lead.bands.lead_3.label": "Low Interest",
+        "internal.taxonomy.dimensions.CADN.name": "Cadence",
+        "internal.taxonomy.dimensions.DOCS.name": "Documentation",
+        "internal.taxonomy.dimensions.HAND.name": "Handoffs",
+        "internal.taxonomy.dimensions.PLAN.name": "Planning",
+        "internal.taxonomy.dimensions.ROLE.name": "Role Clarity",
+        "internal.taxonomy.signals.CADN1.name": "Rhythm Consistency",
+        "internal.taxonomy.signals.CADN2.name": "Meeting Usefulness",
+        "internal.taxonomy.signals.CADN3.name": "Follow-Through",
+        "internal.taxonomy.signals.DOCS1.name": "Process Write-Ups",
+        "internal.taxonomy.signals.DOCS2.name": "Knowledge Spread",
+        "internal.taxonomy.signals.DOCS3.name": "Freshness",
+        "internal.taxonomy.signals.EXPT1.name": "Experiment Cadence",
+        "internal.taxonomy.signals.EXPT2.name": "Experiment Sizing",
+        "internal.taxonomy.signals.EXPT3.name": "Experiment Follow-Up",
+        "internal.taxonomy.signals.HAND1.name": "Handoff Completeness",
+        "internal.taxonomy.signals.HAND2.name": "Rework Rate",
+        "internal.taxonomy.signals.HAND3.name": "Queue Visibility",
+        "internal.taxonomy.signals.PLAN1.name": "Scope Stability",
+        "internal.taxonomy.signals.PLAN2.name": "Estimate Quality",
+        "internal.taxonomy.signals.PLAN3.name": "Request Ranking",
+        "internal.taxonomy.signals.ROLE1.name": "Named Responsibilities",
+        "internal.taxonomy.signals.ROLE2.name": "Decision Rights",
+        "internal.taxonomy.signals.ROLE3.name": "Backup Coverage"
+      }
+    }
+  }
+}

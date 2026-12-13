@@ -1,0 +1,423 @@
+{
+  "definition": {
+    "$schema": "../../packages/core/schema/definition.schema.json",
+    "schema": 1,
+    "id": "temp_team_pulse",
+    "version": "1.0",
+    "locales": {
+      "default": "en",
+      "supported": [
+        "en",
+        "de"
+      ]
+    },
+    "flow": {
+      "context": [
+        "TEAM"
+      ],
+      "core": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ]
+    },
+    "derivedContext": [],
+    "taxonomy": {
+      "dimensions": [
+        {
+          "id": "COMM",
+          "signalIds": [
+            "COMM1",
+            "COMM2"
+          ]
+        },
+        {
+          "id": "FOCUS",
+          "signalIds": [
+            "FOCUS1",
+            "FOCUS2"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "COMM1"
+        },
+        {
+          "id": "COMM2"
+        },
+        {
+          "id": "FOCUS1"
+        },
+        {
+          "id": "FOCUS2"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "TEAM",
+        "phase": "context",
+        "type": "single_choice",
+        "contextKey": "teamSize",
+        "options": [
+          {
+            "id": "small"
+          },
+          {
+            "id": "medium"
+          },
+          {
+            "id": "large"
+          }
+        ]
+      },
+      {
+        "id": "Q1",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 50
+          },
+          {
+            "id": "c",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "COMM1",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q2",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 50
+          },
+          {
+            "id": "c",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "COMM2",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q3",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 50
+          },
+          {
+            "id": "c",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "COMM1",
+            "weight": 0.5
+          },
+          {
+            "signalId": "COMM2",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "Q4",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 50
+          },
+          {
+            "id": "c",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "FOCUS1",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q5",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 50
+          },
+          {
+            "id": "c",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "FOCUS2",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": "Q6",
+        "phase": "core",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "a",
+            "value": 100
+          },
+          {
+            "id": "b",
+            "value": 50
+          },
+          {
+            "id": "c",
+            "value": 0
+          }
+        ],
+        "signalMappings": [
+          {
+            "signalId": "FOCUS1",
+            "weight": 0.5
+          },
+          {
+            "signalId": "FOCUS2",
+            "weight": 0.5
+          }
+        ]
+      }
+    ],
+    "lookups": {},
+    "scoring": {
+      "overall": {
+        "dimensionIds": [
+          "COMM",
+          "FOCUS"
+        ]
+      },
+      "confidence": {
+        "answerCounts": {
+          "1": 0.4,
+          "2": 0.7,
+          "3": 0.9,
+          "4_plus": 1
+        },
+        "strongContradictionPenalty": 0.2,
+        "strongConclusionMinimum": 0.7
+      },
+      "bands": [
+        {
+          "id": "strong",
+          "min": 70
+        },
+        {
+          "id": "developing",
+          "min": 40
+        },
+        {
+          "id": "early",
+          "min": 0
+        }
+      ]
+    },
+    "modules": {},
+    "report": {
+      "sections": [
+        {
+          "id": "summary",
+          "kind": "summary",
+          "required": true,
+          "aiAssisted": false
+        }
+      ]
+    },
+    "copyKeys": [],
+    "meta": {
+      "category": "People",
+      "tags": [
+        "team",
+        "culture",
+        "temp"
+      ],
+      "license": "CC0-1.0",
+      "author": "Evalo Team"
+    }
+  },
+  "locales": {
+    "de": {
+      "$schema": "../../../packages/core/schema/locale.schema.json",
+      "schema": 1,
+      "for": {
+        "assessmentId": "temp_team_pulse",
+        "structureVersion": "1.0"
+      },
+      "language": {
+        "code": "de",
+        "name": "German"
+      },
+      "public": {
+        "assessment.name": "Team-Puls",
+        "assessment.title": "Team-Puls",
+        "assessment.description": "Ein kurzer Blick darauf, wie Ihr Team zusammenarbeitet und wo eine kleine Änderung am meisten bringt.",
+        "phases.context.label": "Über Ihr Team",
+        "phases.context.intro": "Eine Frage zum Einstieg.",
+        "phases.core.label": "Alltägliche Gewohnheiten",
+        "phases.core.intro": "Wählen Sie die Antwort, die zu einer normalen Woche passt, nicht zur idealen.",
+        "questions.TEAM.text": "Wie viele Personen gehören zu Ihrem Team?",
+        "questions.TEAM.options.small.label": "Bis zu 5",
+        "questions.TEAM.options.medium.label": "6 bis 15",
+        "questions.TEAM.options.large.label": "Mehr als 15",
+        "questions.Q1.text": "Wenn sich Prioritäten ändern, wie erfährt das Team davon?",
+        "questions.Q1.options.a.label": "Alle erfahren es am selben Tag, mit Begründung",
+        "questions.Q1.options.b.label": "Die meisten erfahren es innerhalb weniger Tage",
+        "questions.Q1.options.c.label": "Man merkt es später, oft zufällig",
+        "questions.Q2.text": "Wie oft geben sich Teammitglieder direktes Feedback?",
+        "questions.Q2.options.a.label": "Jede Woche, ganz selbstverständlich",
+        "questions.Q2.options.b.label": "Ab und zu, meist wenn etwas schiefgeht",
+        "questions.Q2.options.c.label": "Selten oder nie",
+        "questions.Q3.text": "Ist nach einem Meeting klar, wer was als Nächstes tut?",
+        "questions.Q3.options.a.label": "Ja, Verantwortliche und nächste Schritte sind notiert",
+        "questions.Q3.options.b.label": "Meistens, aber manchmal bleibt es unklar",
+        "questions.Q3.options.c.label": "Oft nicht",
+        "questions.Q4.text": "Wie viel ungestörte Zeit hat ein typisches Teammitglied pro Tag?",
+        "questions.Q4.options.a.label": "Zwei Stunden oder mehr",
+        "questions.Q4.options.b.label": "Etwa eine Stunde",
+        "questions.Q4.options.c.label": "Kaum welche",
+        "questions.Q5.text": "Wie viele Meetings hätten auch eine kurze Nachricht sein können?",
+        "questions.Q5.options.a.label": "Fast keine",
+        "questions.Q5.options.b.label": "Einige",
+        "questions.Q5.options.c.label": "Die meisten",
+        "questions.Q6.text": "Wie oft verdrängt dringende Arbeit die geplante Arbeit?",
+        "questions.Q6.options.a.label": "Selten",
+        "questions.Q6.options.b.label": "Ein paar Mal im Monat",
+        "questions.Q6.options.c.label": "Fast jeden Tag",
+        "scoring.bands.strong.label": "Starke Gewohnheiten",
+        "scoring.bands.developing.label": "Gewohnheiten im Aufbau",
+        "scoring.bands.early.label": "Am Anfang",
+        "sections.summary.title": "Ihr Ergebnis",
+        "narrative.summary.strongestArea": "Ihr stärkster Bereich: {area}.",
+        "taxonomy.dimensions.COMM.name": "Kommunikation",
+        "taxonomy.dimensions.FOCUS.name": "Fokus"
+      },
+      "private": {
+        "internal.taxonomy.dimensions.COMM.name": "Kommunikation",
+        "internal.taxonomy.dimensions.FOCUS.name": "Fokus",
+        "internal.taxonomy.signals.COMM1.name": "Gemeinsame Prioritäten",
+        "internal.taxonomy.signals.COMM2.name": "Feedback-Gewohnheit",
+        "internal.taxonomy.signals.FOCUS1.name": "Geschützte Fokuszeit",
+        "internal.taxonomy.signals.FOCUS2.name": "Meeting-Last"
+      }
+    },
+    "en": {
+      "$schema": "../../../packages/core/schema/locale.schema.json",
+      "schema": 1,
+      "for": {
+        "assessmentId": "temp_team_pulse",
+        "structureVersion": "1.0"
+      },
+      "language": {
+        "code": "en",
+        "name": "English"
+      },
+      "public": {
+        "assessment.name": "Team Pulse Check",
+        "assessment.title": "Team Pulse Check",
+        "assessment.description": "A quick look at how your team works together, and where one small change would help most.",
+        "phases.context.label": "About Your Team",
+        "phases.context.intro": "One question to set the scene.",
+        "phases.core.label": "Everyday Habits",
+        "phases.core.intro": "Pick the answer that matches a normal week, not the ideal one.",
+        "questions.TEAM.text": "How many people are in your team?",
+        "questions.TEAM.options.small.label": "Up to 5",
+        "questions.TEAM.options.medium.label": "6 to 15",
+        "questions.TEAM.options.large.label": "More than 15",
+        "questions.Q1.text": "When priorities change, how does the team find out?",
+        "questions.Q1.options.a.label": "Everyone hears it the same day, with the reason",
+        "questions.Q1.options.b.label": "Most people hear it within a few days",
+        "questions.Q1.options.c.label": "People notice later, often by accident",
+        "questions.Q2.text": "How often do team members give each other direct feedback?",
+        "questions.Q2.options.a.label": "Every week, as a normal habit",
+        "questions.Q2.options.b.label": "Now and then, mostly when something goes wrong",
+        "questions.Q2.options.c.label": "Rarely or never",
+        "questions.Q3.text": "After a meeting, is it clear who does what next?",
+        "questions.Q3.options.a.label": "Yes, owners and next steps are written down",
+        "questions.Q3.options.b.label": "Usually, but it is sometimes unclear",
+        "questions.Q3.options.c.label": "Often not",
+        "questions.Q4.text": "How much uninterrupted time does a typical team member get per day?",
+        "questions.Q4.options.a.label": "Two hours or more",
+        "questions.Q4.options.b.label": "About an hour",
+        "questions.Q4.options.c.label": "Hardly any",
+        "questions.Q5.text": "How many meetings could have been a short message?",
+        "questions.Q5.options.a.label": "Almost none",
+        "questions.Q5.options.b.label": "Some",
+        "questions.Q5.options.c.label": "Most of them",
+        "questions.Q6.text": "How often does urgent work push planned work aside?",
+        "questions.Q6.options.a.label": "Rarely",
+        "questions.Q6.options.b.label": "A few times a month",
+        "questions.Q6.options.c.label": "Almost every day",
+        "scoring.bands.strong.label": "Strong Habits",
+        "scoring.bands.developing.label": "Habits in Progress",
+        "scoring.bands.early.label": "Early Stage",
+        "sections.summary.title": "Your Result",
+        "narrative.summary.strongestArea": "Your strongest area is {area|lower}.",
+        "taxonomy.dimensions.COMM.name": "Communication",
+        "taxonomy.dimensions.FOCUS.name": "Focus"
+      },
+      "private": {
+        "internal.taxonomy.dimensions.COMM.name": "Communication",
+        "internal.taxonomy.dimensions.FOCUS.name": "Focus",
+        "internal.taxonomy.signals.COMM1.name": "Shared Priorities",
+        "internal.taxonomy.signals.COMM2.name": "Feedback Habit",
+        "internal.taxonomy.signals.FOCUS1.name": "Protected Focus Time",
+        "internal.taxonomy.signals.FOCUS2.name": "Meeting Load"
+      }
+    }
+  }
+}

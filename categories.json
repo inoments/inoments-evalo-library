@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "categories": [
+    { "id": "strategy", "labels": { "en": "Strategy", "de": "Strategie" } },
+    { "id": "operations", "labels": { "en": "Operations", "de": "Betrieb" } },
+    { "id": "people", "labels": { "en": "People and Culture", "de": "Menschen und Kultur" } },
+    { "id": "technology", "labels": { "en": "Technology", "de": "Technologie" } },
+    { "id": "sales", "labels": { "en": "Sales and Marketing", "de": "Vertrieb und Marketing" } },
+    { "id": "uncategorized", "labels": { "en": "Other", "de": "Sonstiges" } }
+  ]
+}

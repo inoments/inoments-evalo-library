@@ -1,0 +1,25 @@
+name: Share a template
+description: Add your template to the library
+title: "[Template] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing. Paste the template you copied from the builder into the box below and press **Submit new issue**.
+        A check runs within a minute and answers in this issue. If it finds a problem, edit the text of this issue and it checks again.
+  - type: textarea
+    id: bundle
+    attributes:
+      label: Template
+      description: Paste the whole text you copied (Ctrl+V, or Cmd+V on a Mac).
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: License
+      options:
+        - label: I wrote this template or may share it, and others may use it under the license named inside it.
+          required: true

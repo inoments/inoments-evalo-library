@@ -1,0 +1,44 @@
+# Rebuilds index.json after a template is merged. The library page reads that file, so the site never lists the repository.
+# The check code is downloaded from your site, so it runs in a step that has no token.
+name: Update the index
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*/*/*.json"
+      - policy.json
+      - categories.json
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Build the index
+        env:
+          EVALO_SITE_URL: ${{ secrets.EVALO_SITE_URL || vars.EVALO_SITE_URL }}
+          EVALO_VALIDATOR_SHA256: ${{ vars.EVALO_VALIDATOR_SHA256 }}
+        run: env -i PATH="$PATH" EVALO_SITE_URL="$EVALO_SITE_URL" EVALO_VALIDATOR_SHA256="$EVALO_VALIDATOR_SHA256" node .github/scripts/index.mjs # a clean environment: the downloaded code gets no file paths to change the later steps with
+      - name: Commit it when it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update the index"
+            # a merge that landed meanwhile starts its own run, which rebuilds the index again
+            git push || { git pull --rebase -X theirs origin "$BRANCH" && git push; }
+          fi
