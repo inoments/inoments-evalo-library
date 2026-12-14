@@ -2743,7 +2743,6 @@
       },
       "public": {
         "assessment.description": "A mid-sized assessment with adaptive follow-up questions, to see what a fuller template looks like in the library.",
-        "assessment.name": "Workflow Health Check",
         "assessment.title": "How Well Does Your Team’s Workflow Hold Up?",
         "landing.benefits": [
           "Find out where plans, roles and handoffs wear thin",

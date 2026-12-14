@@ -303,7 +303,6 @@
         "name": "German"
       },
       "public": {
-        "assessment.name": "Team-Puls",
         "assessment.title": "Team-Puls",
         "assessment.description": "Ein kurzer Blick darauf, wie Ihr Team zusammenarbeitet und wo eine kleine Änderung am meisten bringt.",
         "phases.context.label": "Über Ihr Team",
@@ -367,7 +366,6 @@
         "name": "English"
       },
       "public": {
-        "assessment.name": "Team Pulse Check",
         "assessment.title": "Team Pulse Check",
         "assessment.description": "A quick look at how your team works together, and where one small change would help most.",
         "phases.context.label": "About Your Team",
