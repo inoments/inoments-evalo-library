@@ -20,6 +20,16 @@
       ],
       "defaultLanguage": "en",
       "questions": 7,
+      "length": {
+        "questions": {
+          "min": 7,
+          "max": 7
+        },
+        "minutes": {
+          "min": 3,
+          "max": 3
+        }
+      },
       "bytes": 8279,
       "category": "People",
       "tags": [
@@ -46,6 +56,16 @@
       ],
       "defaultLanguage": "en",
       "questions": 35,
+      "length": {
+        "questions": {
+          "min": 18,
+          "max": 31
+        },
+        "minutes": {
+          "min": 8,
+          "max": 15
+        }
+      },
       "bytes": 72886,
       "category": "Research",
       "tags": [
